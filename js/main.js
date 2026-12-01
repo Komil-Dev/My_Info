@@ -71,10 +71,10 @@
       <section class="home-hero">
         <div class="home-copy">
           <p class="profile-kicker"><span class="profile-dot" aria-hidden="true"></span> Electrical engineering · Frontend development</p>
-          <h1>Hi, I’m <span>Komil.</span></h1>
-          <p>I’m an Electrical and Electronic Engineering student at Youngsan University in Busan, South Korea, and a frontend developer / software engineer at NURKOM.</p>
-          <p>At IlmLa, I’m also a frontend development student and instructor. I’m interested in building useful software and understanding the energy systems around it.</p>
-          <p>My current research explores an AI-based virtual power plant concept for renewable resources in Uzbekistan, initially focused on Navoi. It’s ongoing research—not a deployed system.</p>
+          <h1>Hi, I’m <span>Komil Khayrulloev.</span></h1>
+          <p>I’m an Electrical and Electronic Engineering student at Youngsan University in Busan, South Korea, and a software engineer at NURKOM.</p>
+          <p>At IlmLa LC, I’m also a frontend development student and instructor. I’m interested in building useful software and understanding the energy systems around it.</p>
+          <p>My current research explores an AI-based virtual power plant concept for renewable resources in South Korea, initially focused on Jeju, Busan. It’s ongoing research—not a deployed system.</p>
           <p>This site brings together my projects, skills, research, reading, and writing as they develop.</p>
           <nav class="social-links" aria-label="Social profiles">${data.contacts.map((contact) => `<a href="${contact.url}" target="_blank" rel="noopener noreferrer" aria-label="${contact.name}" title="${contact.name}">${icon(contact.icon)}<span>${contact.name}</span></a>`).join("")}</nav>
           <div class="hero-meta"><span>Busan, South Korea</span><span>Electrical &amp; Electronic Engineering · 2025–Present</span></div>
@@ -90,7 +90,7 @@
     skills: `
       <div class="page-intro"><p class="eyebrow">02 / Skills</p><h1>Still learning. Building with care.</h1><p class="lead">A working picture of the areas I’m developing across software and electrical engineering.</p></div>
       ${data.skills.map((group) => `<section class="content-section split-section reveal"><span class="section-label">${group.category}</span><div class="tag-list">${group.items.map((skill) => `<span class="tag">${skill}</span>`).join("")}</div></section>`).join("")}
-      <section class="section split-section reveal"><span class="section-label">Languages</span><div><div class="stateline"><strong>Uzbek</strong><span>Native</span></div><div class="stateline"><strong>English</strong><span>Learning</span></div><div class="stateline"><strong>Korean</strong><span>Learning</span></div></div></section>`,
+      <section class="section split-section reveal"><span class="section-label">Languages</span><div><div class="stateline"><strong>Uzbek</strong><span>Native</span></div><div class="stateline"><strong>English</strong><span>Upper-Intermidiate</span></div><div class="stateline"><strong>Korean</strong><span>Middle</span></div></div></section>`,
     projects: `
       <div class="page-intro"><p class="eyebrow">03 / Projects</p><h1>Work, with the context still to come.</h1><p class="lead">A record of named projects. Detailed descriptions and technology stacks have not yet been added, so nothing here is guessed.</p></div>
       <section class="content-section reveal"><div class="section-heading"><h2>Project index</h2><p data-filter-count>04 ENTRIES · DETAILS PENDING</p></div><label class="project-search-label" for="project-search">Find a project</label><input id="project-search" class="project-search" type="search" data-project-search placeholder="Search project names" autocomplete="off"><div class="project-list">${projectRows}</div><p class="filter-empty" data-filter-empty hidden>No projects match that search.</p><p class="body-copy" style="margin-top:25px">Project descriptions, roles, technologies, links, and completion states will be added when those details are available.</p></section>`,
