@@ -180,3 +180,36 @@
     });
   }
 })();
+
+function renderBooks() {
+  const container = document.getElementById("books-container");
+
+  if (!container) return;
+
+  const books = window.KOMILDEV_DATA.books || [];
+
+  if (books.length === 0) {
+    container.innerHTML = "<p>No books available yet.</p>";
+    return;
+  }
+
+  container.innerHTML = books
+    .map(
+      (book) => `
+    <article class="book-card">
+      ${
+        book.cover
+          ? `<img src="${book.cover}" alt="${book.title}" loading="lazy">`
+          : `<div class="book-placeholder">No Cover</div>`
+      }
+
+      <h3>${book.title}</h3>
+      <p>${book.author || "Unknown author"}</p>
+      <span>${book.category || "Uncategorized"}</span>
+      <span>${book.status || "Not specified"}</span>
+      <p>${book.description || ""}</p>
+    </article>
+  `,
+    )
+    .join("");
+}
