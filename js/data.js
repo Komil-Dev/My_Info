@@ -51,7 +51,7 @@ window.KOMILDEV_DATA = {
       author: "Morgan Housel",
       category: "Finance",
       status: "Completed",
-      cover: "assets/images/books/psychology-of-money.jpg",
+      cover: "https://share.google/3LmuuxBBEfRdBqaiO",
       description: "Lessons about money, wealth and human behavior.",
     },
     {
