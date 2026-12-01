@@ -45,64 +45,73 @@ window.KOMILDEV_DATA = {
     status: "Details pending",
   })),
   articles: [],
-  books: [
-    {
-      title: "The Psychology of Money",
-      author: "Morgan Housel",
-      category: "Finance",
-      status: "Completed",
-      cover: "https://share.google/3LmuuxBBEfRdBqaiO",
-      description: "Lessons about money, wealth and human behavior.",
-    },
-    {
-      title: "Atomic Habits",
-      author: "James Clear",
-      category: "Self-development",
-      status: "Completed",
-      cover: "assets/images/books/atomic-habits.jpg",
-      description: "A practical guide to building good habits.",
-    },
-    {
-      title: "The 7 Habits of Highly Effective People",
-      author: "Stephen R. Covey",
-      category: "Self-development",
-      status: "Completed",
-      cover: "assets/images/books/7-habits.jpg",
-      description: "Principles for personal and professional effectiveness.",
-    },
-    {
-      title: "Harvard Method",
-      author: "Not specified",
-      category: "Education",
-      status: "Completed",
-      cover: "",
-      description: "",
-    },
-    {
-      title: "NOLdan BIRga",
-      author: "Not specified",
-      category: "Not specified",
-      status: "Completed",
-      cover: "",
-      description: "",
-    },
-    {
-      title: "Alkimyogar",
-      author: "Paulo Coelho",
-      category: "Novel",
-      status: "Completed",
-      cover: "",
-      description: "",
-    },
-    {
-      title: "O'tgan Kunlar",
-      author: "Abdulla Qodiriy",
-      category: "Novel",
-      status: "Completed",
-      cover: "",
-      description: "",
-    },
-  ],
+  
+books: [
+  {
+    title: "The Psychology of Money",
+    author: "Morgan Housel",
+    category: "Finance",
+    status: "Completed",
+    cover: "https://covers.openlibrary.org/b/isbn/9780143135767-L.jpg",
+    description:
+      "A collection of lessons about wealth, greed, happiness, and how people think about money."
+  },
+  {
+    title: "Atomic Habits",
+    author: "James Clear",
+    category: "Self-development",
+    status: "Completed",
+    cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+    description:
+      "A practical guide to building good habits, breaking bad ones, and making small improvements every day."
+  },
+  {
+    title: "The 7 Habits of Highly Effective People",
+    author: "Stephen R. Covey",
+    category: "Self-development",
+    status: "Completed",
+    cover: "https://covers.openlibrary.org/b/isbn/9781982137274-L.jpg",
+    description:
+      "Timeless principles for personal growth, leadership, productivity, and effective relationships."
+  },
+  {
+    title: "Harvard Method",
+    author: "Not specified",
+    category: "Education",
+    status: "Completed",
+    cover: "",
+    description:
+      "A book in my reading collection. More details about this edition will be added later."
+  },
+  {
+    title: "NOLdan BIRga",
+    author: "Peter Thiel & Blake Masters",
+    category: "Business",
+    status: "Completed",
+    cover: "https://covers.openlibrary.org/b/isbn/9789943232211-L.jpg",
+    description:
+      "A book about startups, innovation, entrepreneurship, and creating something completely new instead of simply copying existing ideas."
+  },
+  {
+    title: "Alkimyogar",
+    author: "Paulo Coelho",
+    category: "Novel",
+    status: "Completed",
+    cover: "https://covers.openlibrary.org/b/isbn/9789943570429-L.jpg",
+    description:
+      "The journey of Santiago, a young shepherd who follows his dreams and discovers the meaning of life, purpose, and destiny."
+  },
+  {
+    title: "O'tgan Kunlar",
+    author: "Abdulla Qodiriy",
+    category: "Historical Novel",
+    status: "Completed",
+    cover: "https://covers.openlibrary.org/b/isbn/9789910750526-L.jpg",
+    description:
+      "A classic Uzbek historical novel portraying love, family, society, and life in Turkestan through the story of Otabek and Kumush."
+  }
+],
+
   research: {
     title:
       "Development of an AI-Based Virtual Power Plant for Optimal Integration and Management of Renewable Energy Resources in Korea",
