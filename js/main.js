@@ -77,7 +77,7 @@
           <p>My current research explores an AI-based virtual power plant concept for renewable resources in South Korea, initially focused on Jeju, Busan. It’s ongoing research—not a deployed system.</p>
           <p>This site brings together my projects, skills, research, reading, and writing as they develop.</p>
           <nav class="social-links" aria-label="Social profiles">${data.contacts.map((contact) => `<a href="${contact.url}" target="_blank" rel="noopener noreferrer" aria-label="${contact.name}" title="${contact.name}">${icon(contact.icon)}<span>${contact.name}</span></a>`).join("")}</nav>
-          <div class="hero-meta"><span>Busan, South Korea</span><span>Electrical &amp; Electronic Engineering · 2025–Present</span></div>
+          <div class="hero-meta"><span>Youngsan University</span><span>Electrical &amp; Electronic Engineering · 2025–Present</span></div>
         </div>
       </section>
       `,
