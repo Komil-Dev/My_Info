@@ -12,7 +12,9 @@ window.KOMILDEV_DATA = {
   ],
   skills: [
     { category: "Frontend development", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Next.js", "Tailwind CSS"] },
-    { category: "Programming", items: ["Python"] },
+    { category: "Programming", items: ["Python", "JavaScript"] },
+    { category: "Machine Learning", items: ["Machine Learning"] },
+    { category: "Reinforcement Learning", items: ["RL"] },
     { category: "Tools", items: ["Git", "GitHub", "VS Code", "Figma"] },
     {
       category: "Interests",
