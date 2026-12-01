@@ -1,0 +1,95 @@
+window.KOMILDEV_DATA = {
+  navigation: [
+    { label: "Home", file: "index.html", key: "home" },
+    { label: "About", file: "about.html", key: "about" },
+    { label: "Skills", file: "skills.html", key: "skills" },
+    { label: "Projects", file: "projects.html", key: "projects" },
+    { label: "Research", file: "research.html", key: "research" },
+    { label: "Articles", file: "articles.html", key: "articles" },
+    { label: "Books", file: "books.html", key: "books" },
+    { label: "CV", file: "cv.html", key: "cv" },
+    { label: "Contact", file: "contact.html", key: "contact" },
+  ],
+  skills: [
+    { category: "Frontend development", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Next.js", "Tailwind CSS"] },
+    { category: "Programming", items: ["Python"] },
+    { category: "Tools", items: ["Git", "GitHub", "VS Code", "Figma"] },
+    {
+      category: "Interests",
+      items: [
+        "Full-stack development",
+        "Database and API integration",
+        "Business automation",
+        "Artificial Intelligence",
+        "Machine Learning",
+      ],
+    },
+  ],
+  projects: ["Lenta Brilliant", "QURILISH.RU", "ARKON", "Sell AI"].map((name, index) => ({
+    name,
+    number: String(index + 1).padStart(2, "0"),
+    description: "Description not supplied.",
+    category: "Not supplied",
+    technologies: "Not supplied",
+    link: "Not supplied",
+    status: "Details pending",
+  })),
+  articles: [],
+  books: [],
+  research: {
+    title:
+      "Development of an AI-Based Virtual Power Plant for Optimal Integration and Management of Renewable Energy Resources in Korea",
+    stage: "Ongoing research",
+    focus:
+      "The concept initially focuses on Navoi and considers solar PV, wind, battery energy storage systems (BESS), electric vehicles (EV), and smart loads.",
+    architecture: [
+      "Energy Resources",
+      "Communication Layer",
+      "VPP Controller",
+      "Forecasting & Optimization",
+      "Grid / Market",
+    ],
+    areas: [
+      "Virtual Power Plant Architecture",
+      "Smart Grid",
+      "Renewable Energy Integration",
+      "Python Programming",
+      "Energy Data Processing",
+      "Solar PV Forecasting",
+      "Machine Learning Forecasting",
+      "Reinforcement Learning",
+      "Optimization Methods",
+      "Risk Handling",
+      "System Validation",
+    ],
+  },
+  cv: {
+    education: {
+      organization: "Youngsan University",
+      role: "Electrical and Electronic Engineering",
+      place: "Busan, South Korea",
+      period: "2025–Present",
+    },
+    experience: [
+      { organization: "NURKOM", role: "Frontend Developer / Software Engineer" },
+      { organization: "Ilmla", role: "Frontend Development Student & Instructor" },
+    ],
+    languages: [
+      ["Uzbek", "Native"],
+      ["English", "Learning"],
+      ["Korean", "Learning"],
+      ["Turkish", "Learning"],
+    ],
+  },
+  contacts: [
+    { name: "GitHub", icon: "github", detail: "Code and project record", url: "https://github.com/Komil-Dev" },
+    { name: "Telegram", icon: "telegram", detail: "Direct contact", url: "https://t.me/KomilDev" },
+    {
+      name: "LinkedIn",
+      icon: "linkedin",
+      detail: "Professional profile",
+      url: "https://www.linkedin.com/in/komil-khayrulloyev-21b162340/",
+    },
+    { name: "X", icon: "x", detail: "Follow on X", url: "https://x.com/komildev" },
+  ],
+};
