@@ -52,7 +52,7 @@ books: [
     author: "Morgan Housel",
     category: "Finance",
     status: "Completed",
-    cover: "https://covers.openlibrary.org/b/isbn/9780143135767-L.jpg",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT12oPxNncM810PNOrEDh-ESbXK1aW9N_M_eV8N0xc_Qw&s=10",
     description:
       "A collection of lessons about wealth, greed, happiness, and how people think about money."
   },
@@ -79,7 +79,7 @@ books: [
     author: "Not specified",
     category: "Education",
     status: "Completed",
-    cover: "",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj6A5hvGMakhLrzLTBTGhq_Pg7uVwwp0NF0_LWA1StiQ&s=10",
     description:
       "A book in my reading collection. More details about this edition will be added later."
   },
@@ -88,7 +88,7 @@ books: [
     author: "Peter Thiel & Blake Masters",
     category: "Business",
     status: "Completed",
-    cover: "https://covers.openlibrary.org/b/isbn/9789943232211-L.jpg",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTwV3mYVHwVDXXWZEAJue4J_Z4S8QqQFB3IwSUJjVzzE5llTpl1C7ZkK8&s=10",
     description:
       "A book about startups, innovation, entrepreneurship, and creating something completely new instead of simply copying existing ideas."
   },
@@ -97,7 +97,7 @@ books: [
     author: "Paulo Coelho",
     category: "Novel",
     status: "Completed",
-    cover: "https://covers.openlibrary.org/b/isbn/9789943570429-L.jpg",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3vslzhuyoju-jIOiBjl3eOTnOeaopW5OHMD5g2KosdQ&s=10",
     description:
       "The journey of Santiago, a young shepherd who follows his dreams and discovers the meaning of life, purpose, and destiny."
   },
@@ -106,7 +106,7 @@ books: [
     author: "Abdulla Qodiriy",
     category: "Historical Novel",
     status: "Completed",
-    cover: "https://covers.openlibrary.org/b/isbn/9789910750526-L.jpg",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyssmhgQefaKHIj4EL-1-yT4ckX9XEF5vdHniYDjb69g&s=10",
     description:
       "A classic Uzbek historical novel portraying love, family, society, and life in Turkestan through the story of Otabek and Kumush."
   }
