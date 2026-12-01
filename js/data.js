@@ -13,9 +13,8 @@ window.KOMILDEV_DATA = {
   skills: [
     { category: "Frontend development", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Next.js", "Tailwind CSS"] },
     { category: "Programming", items: ["Python", "JavaScript"] },
-    { category: "Machine Learning", items: ["Machine Learning"] },
-    { category: "Reinforcement Learning", items: ["RL"] },
-    { category: "Tools", items: ["Git", "GitHub", "VS Code", "Figma"] },
+    { category: "Machine Learning", items: ["Machine Learning", "Reinforcement Learning"] },
+    { category: "Tools", items: ["Git", "GitHub", "VS Code", "Figma", "Claude", "ChatGPT", "Cursor"] },
     {
       category: "Interests",
       items: [
@@ -27,7 +26,16 @@ window.KOMILDEV_DATA = {
       ],
     },
   ],
-  projects: ["Lenta Brilliant", "QURILISH.RU", "ARKON", "Sell AI"].map((name, index) => ({
+  projects: [
+    "Lenta Brilliant",
+    "QURILISH.RU",
+    "Furniglass",
+    "Sell AI",
+    "Studyfans",
+    "Muhibacademy",
+    "hmmexport",
+    "AZB",
+  ].map((name, index) => ({
     name,
     number: String(index + 1).padStart(2, "0"),
     description: "Description not supplied.",
@@ -37,7 +45,21 @@ window.KOMILDEV_DATA = {
     status: "Details pending",
   })),
   articles: [],
-  books: [],
+  books: [
+    "The psychology of money",
+    "Atomic Habits",
+    "The 7 Habits of Highly Effective People",
+    "Harvard Method",
+    "NOLdan BIRga",
+    "Alkimyogar",
+    "O'tgan Kunlar",
+    "Galaktikada 1 kun",
+    "Alvido Bolalik",
+    "Tadbirkor",
+    "Evrilish",
+    "latte omili",
+    "Odam bo'lish Qiyin",
+  ],
   research: {
     title:
       "Development of an AI-Based Virtual Power Plant for Optimal Integration and Management of Renewable Energy Resources in Korea",
@@ -78,8 +100,8 @@ window.KOMILDEV_DATA = {
     ],
     languages: [
       ["Uzbek", "Native"],
-      ["English", "Learning"],
-      ["Korean", "Learning"],
+      ["English", "Upper-Intermediate"],
+      ["Korean", "Middle"],
       ["Turkish", "Learning"],
     ],
   },
