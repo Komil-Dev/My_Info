@@ -791,7 +791,7 @@ p {
   transform: translate(3px, -3px);
 }
 .site-footer {
-  border-top: 1px solid var(--line);
+  
 }
 .footer-inner {
   width: min(640px, calc(100% - 40px));
