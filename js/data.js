@@ -108,7 +108,7 @@ window.KOMILDEV_DATA = {
       "Development of an AI-Based Virtual Power Plant for Optimal Integration and Management of Renewable Energy Resources in Korea",
     stage: "Ongoing research",
     focus:
-      "The concept initially focuses on Navoi and considers solar PV, wind, battery energy storage systems (BESS), electric vehicles (EV), and smart loads.",
+      "The concept initially focuses on DERs and considers solar PV, wind, battery energy storage systems (BESS), electric vehicles (EV), and smart loads.",
     architecture: [
       "Energy Resources",
       "Communication Layer",
@@ -138,7 +138,7 @@ window.KOMILDEV_DATA = {
       period: "2025–Present",
     },
     experience: [
-      { organization: "NURKOM", role: "Frontend Developer / Software Engineer" },
+      { organization: "NURKOM", role: "Frontend Engineer" },
       { organization: "Ilmla", role: "Frontend Development Student & Instructor" },
     ],
     languages: [
