@@ -794,7 +794,7 @@ p {
   
 }
 .footer-inner {
-  width: min(640px, calc(100% - 40px));
+  width: min(940px, calc(100% - 40px));
   min-height: 84px;
   display: flex;
   align-items: center;
@@ -968,7 +968,7 @@ p {
     border-left: 0;
   }
   .footer-inner {
-    min-height: 92px;
+    min-height: 0;
     flex-direction: column;
     gap: 8px;
   }
