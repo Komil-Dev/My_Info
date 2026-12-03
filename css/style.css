@@ -197,7 +197,7 @@ a {
   height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line);
+
   border-radius: 50%;
   background: #fff;
   color: var(--ink);
