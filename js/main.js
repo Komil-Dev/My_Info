@@ -13,7 +13,7 @@
   <div class="header-inner">
     <a class="brand" href="index.html" aria-label="KomilDev home">
       <img
-        src="assets/images/profile.jpg"
+        src="assets/images/photo_5226596907562508397_y.jpg"
         alt="KomilDev profile"
         class="brand-avatar"
       />
