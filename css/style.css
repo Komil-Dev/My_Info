@@ -30,25 +30,7 @@ body {
   font-size: 14px;
   line-height: 1.68;
 }
-html,
-body {
-  min-height: 100%;
-}
 
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main,
-.page-shell {
-  flex: 1;
-}
-
-.site-footer {
-  margin-top: auto;
-}
 a {
   color: inherit;
   text-decoration: none;
@@ -112,7 +94,15 @@ a {
   gap: 18px;
 }
 
-
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
 
 .brand-mark {
   width: 31px;
@@ -126,20 +116,6 @@ a {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.brand-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
 }
 
 /* PROFILE IMAGE IN HEADER */
@@ -197,7 +173,7 @@ a {
   height: 36px;
   display: grid;
   place-items: center;
-
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: #fff;
   color: var(--ink);
