@@ -5,8 +5,8 @@ window.KOMILDEV_DATA = {
     { label: "Skills", file: "skills.html", key: "skills" },
     { label: "Projects", file: "projects.html", key: "projects" },
     { label: "Research", file: "research.html", key: "research" },
-    { label: "Articles", file: "articles.html", key: "articles" },
     { label: "Books", file: "books.html", key: "books" },
+    { label: "Articles", file: "articles.html", key: "articles" },
     { label: "CV", file: "cv.html", key: "cv" },
     { label: "Contact", file: "contact.html", key: "contact" },
   ],
@@ -26,24 +26,146 @@ window.KOMILDEV_DATA = {
       ],
     },
   ],
-  projects: [
-    "Lenta Brilliant",
-    "QURILISH.RU",
-    "Furniglass",
-    "Sell AI",
-    "Studyfans",
-    "Muhibacademy",
-    "hmmexport",
-    "AZB",
-  ].map((name, index) => ({
-    name,
-    number: String(index + 1).padStart(2, "0"),
-    description: "Description not supplied.",
-    category: "Not supplied",
-    technologies: "Not supplied",
-    link: "Not supplied",
+ 
+projects: [
+  {
+    name: "Lenta Brilliant",
+    number: "01",
+    category: "E-Commerce / Full-Stack Development",
+    description:
+      "An e-commerce platform for a business specializing in graduation ribbons and accessories. The project focuses on digital product presentation, order management, and business process automation.",
+    features: [
+      "Product catalog and management",
+      "Order management",
+      "Admin dashboard",
+      "Customer messages",
+      "Telegram bot integration",
+      "Multilingual interface",
+      "Light and dark themes",
+      "Business settings management"
+    ],
+    technologies: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "JSON Database"
+    ],
+    role: "Full-Stack Developer",
+    status: "Development",
+    link: ""
+  },
+
+  {
+    name: "QURILISH.RU",
+    number: "02",
+    category: "Web Development",
+    description:
+      "A web development project. Detailed product specifications and implemented functionality are currently being documented.",
+    features: [],
+    technologies: [],
+    role: "Developer",
     status: "Details pending",
-  })),
+    link: ""
+  },
+
+  {
+    name: "Furniglass",
+    number: "03",
+    category: "Web Development",
+    description:
+      "A digital project developed for the Furniglass brand. Detailed project information and functionality are being documented.",
+    features: [],
+    technologies: [],
+    role: "Frontend Developer",
+    status: "Details pending",
+    link: ""
+  },
+
+  {
+    name: "Sell AI",
+    number: "04",
+    category: "Artificial Intelligence / SaaS",
+    description:
+      "An AI-powered business management platform designed to help businesses manage customer communication and sales through Telegram and Instagram.",
+    features: [
+      "AI-powered customer communication",
+      "Telegram bot integration",
+      "Telegram groups and channels support",
+      "Instagram communication",
+      "Automated sales conversations",
+      "Product image handling",
+      "Order processing and admin notifications",
+      "Multi-business workspace concept",
+      "Hybrid cloud architecture"
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "Supabase",
+      "Artificial Intelligence",
+      "Large Language Models",
+      "API Integration"
+    ],
+    role: "Founder / Developer",
+    status: "Prototype / Development",
+    link: ""
+  },
+
+  {
+    name: "Studyfans",
+    number: "05",
+    category: "Web Development",
+    description:
+      "A web development project. Detailed project purpose, features, and technical specifications are being documented.",
+    features: [],
+    technologies: [],
+    role: "Developer",
+    status: "Details pending",
+    link: ""
+  },
+
+  {
+    name: "Muhibacademy",
+    number: "06",
+    category: "Web Development / Education",
+    description:
+      "An education-related digital project. Detailed platform functionality and implementation information are being documented.",
+    features: [],
+    technologies: [],
+    role: "Developer",
+    status: "Details pending",
+    link: ""
+  },
+
+  {
+    name: "hmmexport",
+    number: "07",
+    category: "Web Development",
+    description:
+      "A digital project. Detailed information about its business purpose, features, and implementation is being documented.",
+    features: [],
+    technologies: [],
+    role: "Developer",
+    status: "Details pending",
+    link: ""
+  },
+
+  {
+    name: "AZB",
+    number: "08",
+    category: "Web Development",
+    description:
+      "A digital project currently listed in the KomilDev portfolio. Additional technical and functional details are pending.",
+    features: [],
+    technologies: [],
+    role: "Developer",
+    status: "Details pending",
+    link: ""
+  }
+],
+
   articles: [],
   
 books: [
