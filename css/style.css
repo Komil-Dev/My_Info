@@ -94,15 +94,7 @@ a {
   gap: 18px;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
+
 
 .brand-mark {
   width: 31px;
@@ -116,6 +108,20 @@ a {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 /* PROFILE IMAGE IN HEADER */
