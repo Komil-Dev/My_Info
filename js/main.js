@@ -10,19 +10,42 @@
   const header = `
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="Komil Dev home"><span class="brand-mark" aria-hidden="true">K</span><span>Komil Dev</span></a>
-        <div class="nav-wrap" id="site-navigation">
-          <nav class="primary-nav" aria-label="Main navigation">${nav
-            .map(
-              (item) =>
-                `<a class="nav-link" href="${item.file}"${page === item.key ? ' aria-current="page"' : ""}>${item.label}</a>`,
-            )
-            .join("")}</nav>
-        </div>
-        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      </div>
-    </header>`;
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="KomilDev home">
+      <img
+        src="assets/images/profile.jpg"
+        alt="KomilDev profile"
+        class="brand-avatar"
+      />
+      <span>KomilDev</span>
+    </a>
+
+    <div class="nav-wrap" id="site-navigation">
+      <nav class="primary-nav" aria-label="Main navigation">
+        ${nav
+          .map(
+            (item) =>
+              `<a class="nav-link" href="${item.file}"${
+                page === item.key ? ' aria-current="page"' : ""
+              }>${item.label}</a>`,
+          )
+          .join("")}
+      </nav>
+    </div>
+
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+    >
+      <span class="menu-glyph" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+  </div>
+</header>`;
   document.getElementById("site-header").innerHTML = header;
 
   const footer = `<footer class="site-footer"><div class="footer-inner"><span>© ${new Date().getFullYear()} Komil Dev</span><nav class="footer-links" aria-label="Footer navigation">${link("about")} ${link("skills")} ${link("contact")}</nav><span>Busan, South Korea</span></div></footer>`;
