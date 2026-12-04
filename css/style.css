@@ -156,10 +156,7 @@ a {
   transition: color 0.2s ease;
 }
 
-.nav-link:hover,
-.nav-link[aria-current="page"] {
-  color: var(--accent);
-}
+
 
 .nav-link[aria-current="page"]::after {
   position: absolute;
@@ -1075,11 +1072,7 @@ p {
   font-size: 12px;
 }
 
-.nav-link:hover,
-.nav-link:focus-visible,
-.nav-link[aria-current="page"] {
-  text-decoration: none;
-}
+
 
   .split-section {
     gap: 28px;
@@ -1137,11 +1130,7 @@ p {
   font-size: 12px;
 }
 
-.nav-link:hover,
-.nav-link:focus-visible,
-.nav-link[aria-current="page"] {
-  text-decoration: none;
-}
+
 
   .page-shell {
     min-height: calc(100dvh - 148px);
