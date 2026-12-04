@@ -1,1157 +1,238 @@
-
-/* =========================================================
-   KOMILDEV PORTFOLIO — MAIN.JS
-   Static HTML + Vanilla JavaScript
-   ========================================================= */
-
-(() => {
-  "use strict";
-
-  const DATA = window.KOMILDEV_DATA || window.portfolioData || {};
-
-  const PAGE_FILES = {
-    home: "index.html",
-    about: "about.html",
-    skills: "skills.html",
-    projects: "projects.html",
-    research: "research.html",
-    articles: "articles.html",
-    books: "books.html",
-    cv: "cv.html",
-    contact: "contact.html",
+(function () {
+  const data = window.KOMILDEV_DATA;
+  const page = document.body.dataset.page;
+  const nav = data.navigation;
+  const link = (key, label, className) => {
+    const item = nav.find((entry) => entry.key === key);
+    return `<a class="${className || ""}" href="${item.file}">${label || item.label}</a>`;
   };
 
-  const NAV_ITEMS = [
-    ["Home", "home"],
-    ["About", "about"],
-    ["Skills", "skills"],
-    ["Projects", "projects"],
-    ["Research", "research"],
-    ["Articles", "articles"],
-    ["Books", "books"],
-    ["CV", "cv"],
-    ["Contact", "contact"],
-  ];
+  const header = `
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="KomilDev home">
+      <img
+        src="assets/images/photo_5226596907562508397_y.jpg"
+        alt="KomilDev profile"
+        class="brand-avatar"
+      />
+      <span>KomilDev</span>
+    </a>
 
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    <div class="nav-wrap" id="site-navigation">
+      <nav class="primary-nav" aria-label="Main navigation">
+        ${nav
+          .map(
+            (item) =>
+              `<a class="nav-link" href="${item.file}"${
+                page === item.key ? ' aria-current="page"' : ""
+              }>${item.label}</a>`,
+          )
+          .join("")}
+      </nav>
+    </div>
 
-  const main = $("#main-content");
-  const headerRoot = $("#site-header");
-  const footerRoot = $("#site-footer");
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+    >
+      <span class="menu-glyph" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+  </div>
+</header>`;
+  document.getElementById("site-header").innerHTML = header;
 
-  if (!main) {
-    console.error("KomilDev: #main-content element was not found.");
+  const footer = `<footer class="site-footer"><div class="footer-inner"><span>© ${new Date().getFullYear()} Komil Dev</span><nav class="footer-links" aria-label="Footer navigation">${link("about")} ${link("skills")} ${link("contact")}</nav><span>Busan, South Korea</span></div></footer>`;
+  document.getElementById("site-footer").innerHTML = footer;
+
+  const icons = {
+    github:
+      '<path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.14.69-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.7 2.63 1.2 3.27.92.1-.73.39-1.2.71-1.48-2.5-.29-5.12-1.25-5.12-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-2.99 0 0 .95-.3 3.09 1.16a10.75 10.75 0 0 1 5.62 0c2.14-1.45 3.08-1.16 3.08-1.16.61 1.55.23 2.7.11 2.99.72.79 1.16 1.8 1.16 3.03 0 4.34-2.62 5.28-5.13 5.56.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/>',
+    telegram:
+      '<path d="M21.7 3.3 18.4 20c-.25 1.17-.95 1.45-1.92.9l-5.3-3.9-2.56 2.46c-.28.28-.52.52-1.06.52l.38-5.4 9.82-8.88c.43-.38-.1-.6-.67-.22L4.94 13.16l-5.18-1.62c-1.13-.35-1.15-1.13.24-1.68L20.27 1.2c.95-.35 1.78.22 1.43 2.1Z"/>',
+    linkedin:
+      '<path d="M5.2 3.3a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0ZM1.3 7.6h3.7v12H1.3zM7.3 7.6h3.5v1.6h.05a3.85 3.85 0 0 1 3.45-1.9c3.7 0 4.4 2.43 4.4 5.6v6.7H15v-5.94c0-1.42-.03-3.25-1.98-3.25-1.98 0-2.28 1.55-2.28 3.15v6.04H7.3z"/>',
+    x: '<path d="M18.9 1.1h3.7l-8.1 9.3L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.1h7.6l5.2 6.9 6.1-6.9Z"/>',
+  };
+  const icon = (name) => `<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name] || ""}</svg>`;
+
+  const projectRows = data.projects
+    .map(
+      (project) => `
+    <div class="project-row">
+      <span class="project-number">${project.number}</span>
+      <div><h3 class="project-name">${project.name}</h3><p class="project-description">${project.description}</p><p class="project-meta">Category: ${project.category} · Technologies: ${project.technologies} · Website / GitHub: ${project.link}</p></div>
+      <span class="status">${project.status}</span>
+    </div>`,
+    )
+    .join("");
+  const emptyState = (title, message, symbol) =>
+    `<div class="empty-state"><span class="empty-mark" aria-hidden="true">${symbol}</span><div class="empty-copy"><h2>${title}</h2><p>${message}</p></div></div>`;
+  const articleContent = data.articles.length
+    ? `<div class="collection-list">${data.articles.map((article) => `<article class="collection-item"><p class="eyebrow">${article.category || "Article"}${article.date ? ` · ${article.date}` : ""}</p><h2>${article.url ? `<a href="${article.url}" target="_blank" rel="noopener noreferrer">${article.title}</a>` : article.title}</h2><p>${article.excerpt || ""}</p></article>`).join("")}</div>`
+    : emptyState(
+        "No articles published yet",
+        "This space is ready for future writing about engineering, software, and what I’m learning along the way.",
+        "—",
+      );
+  const bookContent = data.books.length
+    ? `<div class="collection-list">${data.books.map((book) => `<article class="collection-item book-item">${book.cover ? `<img class="book-cover" src="${book.cover}" alt="Cover of ${book.title}" loading="lazy">` : ""}<div><p class="eyebrow">${book.category || "Book"} · ${book.status || "Reading status not set"}</p><h2>${book.title}</h2><p class="book-author">${book.author}</p><p>${book.description || ""}</p></div></article>`).join("")}</div>`
+    : emptyState(
+        "No books added yet",
+        "The reading list is currently empty. No titles have been supplied for this collection.",
+        "∅",
+      );
+
+  const views = {
+    home: `
+      <section class="home-hero">
+        <div class="home-copy">
+          <p class="profile-kicker"><span class="profile-dot" aria-hidden="true"></span> Electrical engineering · Frontend development</p>
+          <h1>Hi, I’m <span>Komil Khayrulloev.</span></h1>
+          <p>I’m an Electrical and Electronic Engineering student at Youngsan University in Busan, South Korea, and a software engineer at NURKOM.</p>
+          <p>At IlmLa LC, I’m also a frontend development student and instructor. I’m interested in building useful software and understanding the energy systems around it.</p>
+          <p>My current research explores an AI-based virtual power plant concept for renewable resources in South Korea, initially focused on Jeju, Busan. It’s ongoing research—not a deployed system.</p>
+          <p>This site brings together my projects, skills, research, reading, and writing as they develop.</p>
+          <nav class="social-links" aria-label="Social profiles">${data.contacts.map((contact) => `<a href="${contact.url}" target="_blank" rel="noopener noreferrer" aria-label="${contact.name}" title="${contact.name}">${icon(contact.icon)}<span>${contact.name}</span></a>`).join("")}</nav>
+          <div class="hero-meta"><span>Youngsan University</span><span>Electrical &amp; Electronic Engineering · 2025–Present</span></div>
+        </div>
+      </section>
+      `,
+    about: `
+      <div class="page-intro"><p class="eyebrow">01 / About</p><h1>A student of systems, a builder of interfaces.</h1><p class="lead">I’m Komil Dev, an Electrical and Electronic Engineering student at Youngsan University and a frontend developer exploring the space between energy and software.</p></div>
+      <section class="content-section split-section reveal"><span class="section-label">Where I’m coming from</span><div class="body-copy"><p>My studies in electrical and electronic engineering give me a way to think about the physical systems around us. Frontend development gives me a way to make ideas legible and useful to people.</p><p>I’m especially interested in renewable-energy systems and the ways AI may help coordinate them. This portfolio is a careful record of projects, questions, and learning as that work develops—not a claim that the work is finished.</p></div></section>
+      <section class="section split-section reveal"><span class="section-label">Current coordinates</span><div><div class="stateline"><strong>Youngsan University</strong><span>Electrical and Electronic Engineering</span></div><div class="stateline"><strong>Busan, South Korea</strong><span>Studying · 2025–Present</span></div><div class="stateline"><strong>Practice</strong><span>Frontend development · Renewable energy · AI</span></div></div></section>
+      <section class="section split-section reveal"><span class="section-label">Growth</span><div class="section-copy"><p>I’m continuing to develop my frontend practice alongside my engineering studies, with particular attention to renewable-energy systems, AI, and the work needed to connect software to real-world systems.</p></div></section>
+      <section class="section split-section reveal"><span class="section-label">How I like to work</span><div class="section-copy"><p>Stay curious. Make the complicated easier to understand. Be honest about what is known, what is still being tested, and what needs to happen next.</p>${link("projects", "Browse the current project list <span>↗</span>", "text-link")}</div></section>`,
+    skills: `
+      <div class="page-intro"><p class="eyebrow">02 / Skills</p><h1>Still learning. Building with care.</h1><p class="lead">A working picture of the areas I’m developing across software and electrical engineering.</p></div>
+      ${data.skills.map((group) => `<section class="content-section split-section reveal"><span class="section-label">${group.category}</span><div class="tag-list">${group.items.map((skill) => `<span class="tag">${skill}</span>`).join("")}</div></section>`).join("")}
+      <section class="section split-section reveal"><span class="section-label">Languages</span><div><div class="stateline"><strong>Uzbek</strong><span>Native</span></div><div class="stateline"><strong>English</strong><span>Upper-Intermidiate</span></div><div class="stateline"><strong>Korean</strong><span>Middle</span></div></div></section>`,
+    projects: `
+      <div class="page-intro"><p class="eyebrow">03 / Projects</p><h1>Work, with the context still to come.</h1><p class="lead">A record of named projects. Detailed descriptions and technology stacks have not yet been added, so nothing here is guessed.</p></div>
+      <section class="content-section reveal"><div class="section-heading"><h2>Project index</h2><p data-filter-count>04 ENTRIES · DETAILS PENDING</p></div><label class="project-search-label" for="project-search">Find a project</label><input id="project-search" class="project-search" type="search" data-project-search placeholder="Search project names" autocomplete="off"><div class="project-list">${projectRows}</div><p class="filter-empty" data-filter-empty hidden>No projects match that search.</p><p class="body-copy" style="margin-top:25px">Project descriptions, roles, technologies, links, and completion states will be added when those details are available.</p></section>`,
+    research: `
+      <div class="page-intro"><p class="eyebrow">04 / Research</p><h1>Energy systems, coordinated intelligently.</h1><p class="lead">An ongoing research direction examining how renewable resources might be integrated and managed as a virtual power plant in Uzbekistan.</p></div>
+      <section class="content-section reveal"><div class="feature-panel"><p class="eyebrow">Research direction</p><h2 class="research-title">${data.research.title}</h2><span class="research-status">${data.research.stage}</span><p class="body-copy">${data.research.focus}</p></div></section>
+      <section class="section split-section reveal"><span class="section-label">Concept architecture</span><div><h2>From resources to coordination</h2><p class="body-copy">A conceptual system flow under development. This is a research outline, not a deployed platform or completed result.</p><div class="flow">${data.research.architecture.map((step, index) => `<div class="flow-step"><span>0${index + 1}</span>${step}</div>`).join("")}</div></div></section>
+      <section class="section split-section reveal"><span class="section-label">Initial resource scope</span><div><p class="body-copy">The initial concept considers a coordinated mix of resources:</p><div class="tag-list"><span class="tag">Solar PV</span><span class="tag">Wind</span><span class="tag">BESS</span><span class="tag">EV</span><span class="tag">Smart loads</span><span class="tag">Navoi, Uzbekistan</span></div></div></section>
+      <section class="section split-section reveal"><span class="section-label">Research areas</span><div class="tag-list">${data.research.areas.map((area) => `<span class="tag">${area}</span>`).join("")}</div></section>`,
+    articles: `
+      <div class="page-intro"><p class="eyebrow">05 / Articles</p><h1>Notes worth sharing, when they’re ready.</h1><p class="lead">Writing will appear here when there is something considered and useful to publish.</p></div>
+      <section class="content-section reveal">${articleContent}</section>`,
+    books: `
+      <div class="page-intro"><p class="eyebrow">06 / Books</p><h1>A reading list, not a placeholder list.</h1><p class="lead">I’ll add books here when I can share a real reading record and the ideas that stayed with me.</p></div>
+      <section class="content-section reveal">${bookContent}</section>`,
+    cv: `
+      <div class="page-intro"><p class="eyebrow">07 / CV</p><h1>Experience and education, clearly stated.</h1><p class="lead">A concise summary of verified education and experience. A downloadable CV file has not been provided.</p></div>
+      <section class="content-section split-section reveal"><span class="section-label">Education</span><div><div class="stateline"><strong>${data.cv.education.organization}</strong><span>${data.cv.education.period}</span></div><div class="stateline"><strong>${data.cv.education.role}</strong><span>${data.cv.education.place}</span></div></div></section>
+      <section class="section split-section reveal"><span class="section-label">Experience</span><div>${data.cv.experience.map((entry) => `<div class="stateline"><strong>${entry.organization}</strong><span>${entry.role}</span></div>`).join("")}</div></section>
+      <section class="section split-section reveal"><span class="section-label">Technical skills</span><div class="tag-list">${data.skills
+        .slice(0, 3)
+        .flatMap((group) => group.items)
+        .map((skill) => `<span class="tag">${skill}</span>`)
+        .join("")}</div></section>
+      <section class="section split-section reveal"><span class="section-label">Relevant projects</span><div>${data.projects.map((project) => `<div class="stateline"><strong>${project.name}</strong><span>${project.status}</span></div>`).join("")}</div></section>
+      <section class="section split-section reveal"><span class="section-label">Languages</span><div>${data.cv.languages.map(([language, level]) => `<div class="stateline"><strong>${language}</strong><span>${level}</span></div>`).join("")}</div></section>
+      <section class="section split-section reveal"><span class="section-label">CV document</span><div><p class="body-copy">A verified CV download is not available yet. No file has been attached or represented as downloadable.</p><div class="cv-placeholder"><span class="file-icon">PDF</span><div><strong>CV file not yet available</strong><span>Placeholder · no download</span></div></div></div></section>`,
+    contact: `
+      <div class="page-intro"><p class="eyebrow">08 / Contact</p><h1>Good conversations start with a clear hello.</h1><p class="lead">For a project, a question, or a thoughtful exchange about software and energy, reach me through one of these verified profiles.</p></div>
+      <section class="content-section reveal"><div class="contact-panel">${data.contacts.map((contact) => `<a class="contact-link" href="${contact.url}" target="_blank" rel="noopener noreferrer"><span class="contact-main">${icon(contact.icon)}<span><strong>${contact.name}</strong><small>${contact.detail}</small></span></span><span class="arrow" aria-hidden="true">↗</span></a>`).join("")}</div></section>
+      <section class="section split-section reveal"><span class="section-label">A note on contact</span><div class="body-copy"><p>These are the only contact destinations listed here. No email address or other profile link has been invented.</p></div></section>`,
+  };
+
+  document.getElementById("main-content").innerHTML = views[page] || views.home;
+  const menu = document.querySelector(".menu-button");
+  const navWrap = document.querySelector(".nav-wrap");
+  menu.addEventListener("click", () => {
+    const open = menu.getAttribute("aria-expanded") !== "true";
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    menu.classList.toggle("is-open", open);
+    navWrap.classList.toggle("is-open", open);
+  });
+  document.querySelectorAll(".nav-link").forEach((item) =>
+    item.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", "false");
+      menu.setAttribute("aria-label", "Open navigation");
+      menu.classList.remove("is-open");
+      navWrap.classList.remove("is-open");
+    }),
+  );
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navWrap.classList.contains("is-open")) {
+      menu.setAttribute("aria-expanded", "false");
+      menu.setAttribute("aria-label", "Open navigation");
+      menu.classList.remove("is-open");
+      navWrap.classList.remove("is-open");
+      menu.focus();
+    }
+  });
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      }),
+    { threshold: 0.08 },
+  );
+  document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  const projectSearch = document.querySelector("[data-project-search]");
+  if (projectSearch) {
+    const rows = Array.from(document.querySelectorAll(".project-row"));
+    const count = document.querySelector("[data-filter-count]");
+    const noMatches = document.querySelector("[data-filter-empty]");
+    projectSearch.addEventListener("input", () => {
+      const query = projectSearch.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      rows.forEach((row) => {
+        const matches = row.querySelector(".project-name").textContent.toLocaleLowerCase().includes(query);
+        row.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      count.textContent = `${String(visible).padStart(2, "0")} ${visible === 1 ? "PROJECT" : "PROJECTS"} · ${query ? "FILTERED" : "DETAILS PENDING"}`;
+      noMatches.hidden = visible > 0;
+    });
+  }
+})();
+
+function renderBooks() {
+  const container = document.getElementById("books-container");
+
+  if (!container) return;
+
+  const books = window.KOMILDEV_DATA.books || [];
+
+  if (books.length === 0) {
+    container.innerHTML = "<p>No books available yet.</p>";
     return;
   }
 
-  const currentPage =
-    main.dataset.page ||
-    location.pathname.split("/").pop().replace(".html", "") ||
-    "home";
-
-  const page = currentPage === "index" ? "home" : currentPage;
-
-  const profile = DATA.profile || DATA.personal || {};
-  const projects = Array.isArray(DATA.projects) ? DATA.projects : [];
-  const skills = DATA.skills || [];
-  const research = DATA.research || {};
-  const articles = Array.isArray(DATA.articles) ? DATA.articles : [];
-  const books = Array.isArray(DATA.books) ? DATA.books : [];
-  const experience = DATA.experience || DATA.workExperience || [];
-  const education = DATA.education || [];
-  const contact = DATA.contact || {};
-
-  const text = (value, fallback = "") =>
-    value === undefined || value === null || value === ""
-      ? fallback
-      : String(value);
-
-  const escapeHTML = (value = "") =>
-    String(value).replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    })[char]);
-
-  const safeURL = (value) => {
-    if (!value) return "";
-    try {
-      const url = new URL(value, location.href);
-      return ["http:", "https:", "mailto:", "tel:"].includes(url.protocol)
-        ? url.href
-        : "";
-    } catch {
-      return "";
-    }
-  };
-
-  const externalLink = (url, label = "Open link", className = "") => {
-    const safe = safeURL(url);
-    if (!safe) return "";
-    return `
-      <a class="${className}" href="${escapeHTML(safe)}"
-         target="_blank" rel="noopener noreferrer">
-        ${escapeHTML(label)} <span aria-hidden="true">↗</span>
-      </a>`;
-  };
-
-  const getArray = (value) => {
-    if (Array.isArray(value)) return value;
-    if (typeof value === "string" && value.trim()) {
-      return value.split(",").map((item) => item.trim()).filter(Boolean);
-    }
-    return [];
-  };
-
-  const getProjectName = (project) =>
-    text(project.name || project.title, "Untitled project");
-
-  const getProjectTech = (project) =>
-    getArray(project.technologies || project.tech || project.stack);
-
-  const getProjectFeatures = (project) =>
-    getArray(project.features || project.highlights);
-
-  const getProjectURL = (project) =>
-    safeURL(project.link || project.url || project.website || "");
-
-  const getProjectCategory = (project) =>
-    text(project.category || project.type, "Development");
-
-  const getProjectDescription = (project) =>
-    text(project.description, "Project details will be updated soon.");
-
-  const formatList = (items) =>
-    getArray(items).map((item) => escapeHTML(item)).join("");
-
-  const tagList = (items, className = "tag-list") => {
-    const list = getArray(items);
-    if (!list.length) return "";
-    return `
-      <div class="${className}">
-        ${list.map((item) => `<span class="tag">${escapeHTML(item)}</span>`).join("")}
-      </div>`;
-  };
-
-  /* ---------------------------------------------------------
-     THEME
-  --------------------------------------------------------- */
-
-  const themeButton = () => `
-    <button class="theme-toggle icon-button" type="button"
-      aria-label="Switch color theme" title="Switch theme">
-      <span class="theme-icon" aria-hidden="true">◐</span>
-    </button>`;
-
-  function initTheme() {
-    const savedTheme = localStorage.getItem("komildev-theme");
-    const preferredDark = window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    const theme = savedTheme || (preferredDark ? "dark" : "light");
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-
-    const button = $(".theme-toggle");
-    if (!button) return;
-
-    const icon = $(".theme-icon", button);
-
-    const updateButton = () => {
-      const dark = document.documentElement.dataset.theme === "dark";
-      if (icon) icon.textContent = dark ? "☀" : "◐";
-      button.setAttribute(
-        "aria-label",
-        dark ? "Switch to light theme" : "Switch to dark theme"
-      );
-    };
-
-    updateButton();
-
-    button.addEventListener("click", () => {
-      const next =
-        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-
-      document.documentElement.dataset.theme = next;
-      document.documentElement.style.colorScheme = next;
-      localStorage.setItem("komildev-theme", next);
-      updateButton();
-    });
-  }
-
-  /* ---------------------------------------------------------
-     HEADER & FOOTER
-  --------------------------------------------------------- */
-
-  function renderHeader() {
-    if (!headerRoot) return;
-
-    const nav = NAV_ITEMS.map(([label, key]) => `
-      <a class="nav-link ${page === key ? "active" : ""}"
-         href="${PAGE_FILES[key]}"
-         ${page === key ? 'aria-current="page"' : ""}>
-        ${label}
-      </a>
-    `).join("");
-
-    headerRoot.innerHTML = `
-      <header class="site-header">
-        <div class="header-inner">
-          <a class="brand" href="index.html" aria-label="KomilDev home">
-            <span class="brand-mark">K</span>
-            <span class="brand-name">KomilDev<span class="brand-dot">.</span></span>
-          </a>
-
-          <nav class="desktop-nav" aria-label="Main navigation">
-            ${nav}
-          </nav>
-
-          <div class="header-actions">
-            ${themeButton()}
-            <button class="menu-toggle icon-button" type="button"
-              aria-label="Open navigation menu" aria-expanded="false"
-              aria-controls="mobile-navigation">
-              <span class="menu-lines" aria-hidden="true">
-                <span></span><span></span>
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <nav class="mobile-nav" id="mobile-navigation"
-          aria-label="Mobile navigation" hidden>
-          ${nav}
-        </nav>
-      </header>`;
-  }
-
-  function renderFooter() {
-    if (!footerRoot) return;
-
-    const socials = [
-      ["GitHub", profile.github || DATA.github],
-      ["LinkedIn", profile.linkedin || DATA.linkedin],
-      ["Telegram", profile.telegram || DATA.telegram],
-      ["X", profile.x || DATA.x || profile.twitter],
-    ].filter(([, url]) => safeURL(url));
-
-    footerRoot.innerHTML = `
-      <footer class="site-footer">
-        <div class="footer-inner">
-          <div class="footer-left">
-            <a class="footer-brand" href="index.html">KomilDev.</a>
-            <span>Building digital experiences & engineering solutions.</span>
-          </div>
-
-          <div class="footer-socials">
-            ${socials.map(([name, url]) =>
-              externalLink(url, name, "footer-social")
-            ).join("")}
-          </div>
-
-          <p class="footer-copy">
-            © ${new Date().getFullYear()} KomilDev. All rights reserved.
-          </p>
-        </div>
-      </footer>`;
-  }
-
-  /* ---------------------------------------------------------
-     PAGE COMPONENTS
-  --------------------------------------------------------- */
-
-  function pageHeading(eyebrow, title, description = "") {
-    return `
-      <div class="page-heading reveal">
-        <span class="eyebrow">${escapeHTML(eyebrow)}</span>
-        <h1>${title}</h1>
-        ${description ? `<p>${escapeHTML(description)}</p>` : ""}
-      </div>`;
-  }
-
-  function sectionHeading(title, description = "") {
-    return `
-      <div class="section-heading">
-        <h2>${escapeHTML(title)}</h2>
-        ${description ? `<p>${escapeHTML(description)}</p>` : ""}
-      </div>`;
-  }
-
-  function emptyState(title, description) {
-    return `
-      <div class="empty-state">
-        <span class="empty-state-icon" aria-hidden="true">↗</span>
-        <h3>${escapeHTML(title)}</h3>
-        <p>${escapeHTML(description)}</p>
-      </div>`;
-  }
-
-  /* ---------------------------------------------------------
-     PROJECTS
-  --------------------------------------------------------- */
-
-  function projectCard(project, index) {
-    const name = getProjectName(project);
-    const category = getProjectCategory(project);
-    const description = getProjectDescription(project);
-    const tech = getProjectTech(project);
-    const url = getProjectURL(project);
-    const number = text(project.number, String(index + 1).padStart(2, "0"));
-
-    return `
-      <article class="project-card reveal"
-        data-project-index="${index}"
-        data-search="${escapeHTML([
-          name, category, description, ...tech,
-          ...getProjectFeatures(project)
-        ].join(" ").toLowerCase())}"
-        data-category="${escapeHTML(category)}">
-
-        <div class="project-card-top">
-          <span class="project-number">${escapeHTML(number)}</span>
-          <span class="project-category">${escapeHTML(category)}</span>
-        </div>
-
-        <div class="project-card-content">
-          <h3>${escapeHTML(name)}</h3>
-          <p class="project-description">${escapeHTML(description)}</p>
-          ${tagList(tech.slice(0, 4), "project-tags")}
-        </div>
-
-        <div class="project-card-footer">
-          <button class="text-action project-details-button"
-            type="button" data-project-details="${index}">
-            View details <span aria-hidden="true">↗</span>
-          </button>
-
-          ${url
-            ? `<a class="text-action project-live-link"
-                 href="${escapeHTML(url)}" target="_blank"
-                 rel="noopener noreferrer">
-                 View website <span aria-hidden="true">↗</span>
-               </a>`
-            : `<span class="project-unavailable">Website unavailable</span>`
-          }
-        </div>
-      </article>`;
-  }
-
-  function renderProjectsPage() {
-    const categories = [...new Set(projects.map(getProjectCategory))];
-
-    return `
-      <section class="page-section projects-page">
-        ${pageHeading(
-          "SELECTED WORK",
-          "Projects<span class='heading-period'>.</span>",
-          "A collection of websites, software products and development experiments."
-        )}
-
-        <div class="project-toolbar reveal">
-          <label class="project-search">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="project-search" type="search"
-              placeholder="Search projects, technologies..."
-              autocomplete="off" aria-label="Search projects">
-            <kbd>⌘ K</kbd>
-          </label>
-
-          <div class="project-filters" role="group"
-            aria-label="Filter projects by category">
-            <button class="filter-button active" type="button"
-              data-filter="all">All <span>${projects.length}</span></button>
-            ${categories.map((category) => `
-              <button class="filter-button" type="button"
-                data-filter="${escapeHTML(category)}">
-                ${escapeHTML(category)}
-              </button>
-            `).join("")}
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
-          ${projects.length
-            ? projects.map(projectCard).join("")
-            : emptyState("No projects yet", "Projects will appear here soon.")
-          }
-        </div>
-
-        <p class="filter-empty" id="filter-empty" hidden>
-          No projects match your search.
-        </p>
-      </section>
-
-      <dialog class="project-modal" id="project-modal"
-        aria-labelledby="modal-project-title">
-        <div class="modal-shell">
-          <div class="modal-header">
-            <span class="modal-eyebrow">PROJECT DETAILS</span>
-            <button class="modal-close icon-button" type="button"
-              aria-label="Close project details" autofocus>×</button>
-          </div>
-          <div class="modal-content" id="modal-project-content"></div>
-        </div>
-      </dialog>`;
-  }
-
-  function openProjectModal(index) {
-    const project = projects[index];
-    const modal = $("#project-modal");
-    const content = $("#modal-project-content");
-
-    if (!project || !modal || !content) return;
-
-    const name = getProjectName(project);
-    const category = getProjectCategory(project);
-    const description = getProjectDescription(project);
-    const tech = getProjectTech(project);
-    const features = getProjectFeatures(project);
-    const url = getProjectURL(project);
-
-    content.innerHTML = `
-      <span class="modal-category">${escapeHTML(category)}</span>
-      <h2 id="modal-project-title">${escapeHTML(name)}</h2>
-      <p class="modal-description">${escapeHTML(description)}</p>
-
-      ${project.role ? `
-        <div class="modal-section">
-          <h3>My role</h3>
-          <p>${escapeHTML(project.role)}</p>
-        </div>` : ""}
-
-      ${project.status ? `
-        <div class="modal-section">
-          <h3>Project status</h3>
-          <p>${escapeHTML(project.status)}</p>
-        </div>` : ""}
-
-      ${features.length ? `
-        <div class="modal-section">
-          <h3>Key features</h3>
-          <ul class="feature-list">
-            ${features.map((feature) =>
-              `<li>${escapeHTML(feature)}</li>`
-            ).join("")}
-          </ul>
-        </div>` : ""}
-
-      ${tech.length ? `
-        <div class="modal-section">
-          <h3>Technologies</h3>
-          ${tagList(tech, "modal-tags")}
-        </div>` : ""}
-
-      <div class="modal-actions">
-        ${url
-          ? `<a class="button-primary" href="${escapeHTML(url)}"
-               target="_blank" rel="noopener noreferrer">
-               Visit live website <span aria-hidden="true">↗</span>
-             </a>`
-          : `<span class="button-disabled">No live website available</span>`
-        }
-        <button class="button-secondary modal-dismiss" type="button">
-          Close
-        </button>
-      </div>`;
-
-    if (!modal.open) modal.showModal();
-  }
-
-  function initProjects() {
-    const grid = $("#projects-grid");
-    if (!grid) return;
-
-    let activeFilter = "all";
-    const searchInput = $("#project-search");
-    const filterButtons = $$(".filter-button");
-    const emptyMessage = $("#filter-empty");
-
-    const applyFilters = () => {
-      const query = (searchInput?.value || "").trim().toLowerCase();
-      let visible = 0;
-
-      $$(".project-card", grid).forEach((card) => {
-        const category = card.dataset.category;
-        const searchText = card.dataset.search || "";
-
-        const matchesCategory =
-          activeFilter === "all" || category === activeFilter;
-        const matchesSearch = !query || searchText.includes(query);
-        const show = matchesCategory && matchesSearch;
-
-        card.hidden = !show;
-        if (show) visible++;
-      });
-
-      if (emptyMessage) emptyMessage.hidden = visible > 0;
-    };
-
-    searchInput?.addEventListener("input", applyFilters);
-
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        activeFilter = button.dataset.filter || "all";
-
-        filterButtons.forEach((item) => {
-          const active = item === button;
-          item.classList.toggle("active", active);
-          item.setAttribute("aria-pressed", String(active));
-        });
-
-        applyFilters();
-      });
-    });
-
-    grid.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-project-details]");
-      if (!button) return;
-      openProjectModal(Number(button.dataset.projectDetails));
-    });
-
-    const modal = $("#project-modal");
-    modal?.addEventListener("click", (event) => {
-      if (event.target === modal) modal.close();
-    });
-
-    $(".modal-close", modal || document)?.addEventListener("click", () => {
-      modal?.close();
-    });
-
-    modal?.addEventListener("click", (event) => {
-      if (event.target.closest(".modal-dismiss")) modal.close();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        if (!searchInput) return;
-        event.preventDefault();
-        searchInput.focus();
+  container.innerHTML = books
+    .map(
+      (book) => `
+    <article class="book-card">
+      ${
+        book.cover
+          ? `<img src="${book.cover}" alt="${book.title}" loading="lazy">`
+          : `<div class="book-placeholder">No Cover</div>`
       }
-    });
 
-    applyFilters();
-  }
-
-  /* ---------------------------------------------------------
-     HOME
-  --------------------------------------------------------- */
-
-  function renderHome() {
-    const name = text(profile.name || profile.fullName, "Komil Khayrulloev");
-    const role = text(
-      profile.role,
-      "Frontend Engineer · Electrical & Electronic Engineering Student · VPP Researcher"
-    );
-
-    const intro = text(
-      DATA.intro || profile.bio,
-      "I build digital products and explore intelligent energy systems."
-    );
-
-    const featured = projects.slice(0, 3);
-
-    return `
-      <section class="home-page">
-        <div class="hero-section">
-          <div class="hero-copy reveal">
-            <span class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR SELECTED PROJECTS</span>
-            <h1>Hi, I'm ${escapeHTML(name.split(" ")[0])}.<br>
-              I build <span class="hero-highlight">digital things</span>
-              and explore what's next<span class="heading-period">.</span>
-            </h1>
-            <p class="hero-role">${escapeHTML(role)}</p>
-            <p class="hero-description">${escapeHTML(intro)}</p>
-
-            <div class="hero-actions">
-              <a class="button-primary" href="projects.html">
-                Explore projects <span aria-hidden="true">↗</span>
-              </a>
-              <a class="button-secondary" href="contact.html">Get in touch</a>
-            </div>
-          </div>
-
-          <div class="hero-aside reveal">
-            <div class="hero-index">01 / 03</div>
-            <div class="hero-aside-line"></div>
-            <p>Engineering<br>meets creativity.</p>
-          </div>
-        </div>
-
-        <div class="home-divider"></div>
-
-        <section class="home-section reveal">
-          ${sectionHeading("What I do", "A combination of software development and electrical engineering.")}
-          <div class="discipline-grid">
-            <a href="skills.html" class="discipline-item">
-              <span class="discipline-number">01</span>
-              <h3>Software Engineering</h3>
-              <p>Frontend development, web applications and digital products.</p>
-              <span class="discipline-arrow">↗</span>
-            </a>
-            <a href="research.html" class="discipline-item">
-              <span class="discipline-number">02</span>
-              <h3>Smart Power & VPP</h3>
-              <p>AI-based energy management, renewable resources and power systems.</p>
-              <span class="discipline-arrow">↗</span>
-            </a>
-          </div>
-        </section>
-
-        <section class="home-section reveal">
-          <div class="section-heading-row">
-            ${sectionHeading("Selected projects", "A few things I've worked on.")}
-            <a class="text-action" href="projects.html">All projects ↗</a>
-          </div>
-          <div class="projects-grid featured-grid">
-            ${featured.length
-              ? featured.map(projectCard).join("")
-              : emptyState("Projects coming soon", "Work will be displayed here.")
-            }
-          </div>
-        </section>
-
-        <section class="home-cta reveal">
-          <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
-          <h2>Let's build something<br>meaningful<span class="heading-period">.</span></h2>
-          <a class="text-action" href="contact.html">Start a conversation ↗</a>
-        </section>
-      </section>`;
-  }
-
-  /* ---------------------------------------------------------
-     ABOUT
-  --------------------------------------------------------- */
-
-  function renderAbout() {
-    const about = DATA.about || {};
-    const bio = text(
-      about.description || about.bio || profile.bio || DATA.intro,
-      "I am a student and developer interested in software engineering, electrical systems and intelligent energy technologies."
-    );
-
-    const interests = getArray(
-      about.interests || profile.interests || [
-        "Software Engineering",
-        "Smart Grid",
-        "Artificial Intelligence",
-        "Renewable Energy",
-      ]
-    );
-
-    return `
-      <section class="page-section">
-        ${pageHeading("A LITTLE ABOUT ME", "About<span class='heading-period'>.</span>", "The person behind the projects.")}
-
-        <div class="about-layout">
-          <div class="about-main reveal">
-            <span class="eyebrow">INTRODUCTION</span>
-            <h2>Curiosity drives<br>my work.</h2>
-            <p class="about-description">${escapeHTML(bio)}</p>
-            ${about.additional
-              ? `<p>${escapeHTML(about.additional)}</p>`
-              : ""}
-          </div>
-
-          <aside class="about-sidebar reveal">
-            <div class="info-block">
-              <span class="info-label">EDUCATION</span>
-              <strong>Youngsan University</strong>
-              <p>Electrical & Electronic Engineering</p>
-              <p>Busan, South Korea</p>
-            </div>
-            <div class="info-block">
-              <span class="info-label">FOCUS</span>
-              ${tagList(interests, "interest-tags")}
-            </div>
-            <div class="info-block">
-              <span class="info-label">CURRENTLY</span>
-              <p>Developing software products and researching AI-based Virtual Power Plants.</p>
-            </div>
-          </aside>
-        </div>
-
-        ${experience.length ? `
-          <section class="content-section reveal">
-            ${sectionHeading("Experience")}
-            <div class="timeline">
-              ${experience.map((item) => `
-                <article class="timeline-item">
-                  <div class="timeline-date">${escapeHTML(text(item.period || item.date))}</div>
-                  <div>
-                    <h3>${escapeHTML(text(item.position || item.role || item.title))}</h3>
-                    <p class="timeline-company">${escapeHTML(text(item.company || item.organization))}</p>
-                    ${item.description ? `<p>${escapeHTML(item.description)}</p>` : ""}
-                  </div>
-                </article>
-              `).join("")}
-            </div>
-          </section>` : ""}
-
-        ${education.length ? `
-          <section class="content-section reveal">
-            ${sectionHeading("Education")}
-            <div class="timeline">
-              ${education.map((item) => `
-                <article class="timeline-item">
-                  <div class="timeline-date">${escapeHTML(text(item.period || item.year))}</div>
-                  <div>
-                    <h3>${escapeHTML(text(item.institution || item.school || item.name))}</h3>
-                    <p>${escapeHTML(text(item.degree || item.field || item.description))}</p>
-                  </div>
-                </article>
-              `).join("")}
-            </div>
-          </section>` : ""}
-      </section>`;
-  }
-
-  /* ---------------------------------------------------------
-     SKILLS
-  --------------------------------------------------------- */
-
-  function renderSkills() {
-    let groups = [];
-
-    if (Array.isArray(skills)) {
-      groups = skills.map((group) => {
-        if (typeof group === "string") {
-          return { title: "Skills", items: [group] };
-        }
-        return {
-          title: group.category || group.title || group.name || "Skills",
-          items: getArray(group.items || group.skills || group.technologies),
-        };
-      });
-    } else if (skills && typeof skills === "object") {
-      groups = Object.entries(skills).map(([title, items]) => ({
-        title,
-        items: getArray(items),
-      }));
-    }
-
-    const languages = getArray(DATA.languages || profile.languages);
-
-    return `
-      <section class="page-section">
-        ${pageHeading("TOOLS & EXPERTISE", "Skills<span class='heading-period'>.</span>", "Technologies and areas I work with.")}
-
-        <div class="skills-grid">
-          ${groups.map((group, index) => `
-            <article class="skill-group reveal">
-              <div class="skill-group-header">
-                <span class="skill-index">${String(index + 1).padStart(2, "0")}</span>
-                <h2>${escapeHTML(group.title)}</h2>
-              </div>
-              ${tagList(group.items, "skill-tags")}
-            </article>
-          `).join("")}
-        </div>
-
-        ${languages.length ? `
-          <section class="content-section reveal">
-            ${sectionHeading("Languages")}
-            <div class="language-list">
-              ${languages.map((language) => {
-                const name = typeof language === "string"
-                  ? language
-                  : text(language.name || language.language);
-                const level = typeof language === "string"
-                  ? ""
-                  : text(language.level || language.proficiency);
-                return `
-                  <div class="language-item">
-                    <strong>${escapeHTML(name)}</strong>
-                    <span>${escapeHTML(level)}</span>
-                  </div>`;
-              }).join("")}
-            </div>
-          </section>` : ""}
-      </section>`;
-  }
-
-  /* ---------------------------------------------------------
-     RESEARCH
-  --------------------------------------------------------- */
-
-  function renderResearch() {
-    const title = text(
-      research.title,
-      "Development of an AI-Based Virtual Power Plant for Optimal Integration and Management of Renewable Energy Resources in Uzbekistan"
-    );
-
-    const focus = getArray(research.focus || research.areas);
-    const architecture = getArray(research.architecture);
-
-    return `
-      <section class="page-section">
-        ${pageHeading("ENGINEERING & RESEARCH", "Research<span class='heading-period'>.</span>", "Exploring intelligent energy systems and the future of power grids.")}
-
-        <article class="research-feature reveal">
-          <div class="research-feature-top">
-            <span class="eyebrow">CURRENT RESEARCH</span>
-            <span class="research-status">${escapeHTML(text(research.stage || research.status, "Ongoing research"))}</span>
-          </div>
-          <h2>${escapeHTML(title)}</h2>
-          <p>${escapeHTML(text(
-            research.description,
-            "The research explores AI-based forecasting and optimization for integrating distributed energy resources into a coordinated Virtual Power Plant."
-          ))}</p>
-          <div class="research-meta">
-            <div><span>REGION</span><strong>Navoi, Uzbekistan</strong></div>
-            <div><span>RESEARCH AREA</span><strong>Virtual Power Plant · AI · Smart Grid</strong></div>
-          </div>
-        </article>
-
-        ${focus.length ? `
-          <section class="content-section reveal">
-            ${sectionHeading("Research focus")}
-            ${tagList(focus, "research-tags")}
-          </section>` : ""}
-
-        <section class="content-section reveal">
-          ${sectionHeading("System architecture", "A conceptual structure for coordinating distributed energy resources.")}
-          <div class="architecture-flow">
-            ${(
-              architecture.length
-                ? architecture
-                : ["Solar PV", "Wind", "BESS", "EV", "Smart Loads", "Communication Layer", "VPP Controller", "Forecasting & Optimization", "Grid / Market"]
-            ).map((item, index) => `
-              <div class="architecture-node">
-                <span>${String(index + 1).padStart(2, "0")}</span>
-                <strong>${escapeHTML(item)}</strong>
-              </div>
-              ${index < (architecture.length || 9) - 1
-                ? `<span class="architecture-arrow" aria-hidden="true">↓</span>`
-                : ""}
-            `).join("")}
-          </div>
-        </section>
-
-        <section class="content-section reveal">
-          ${sectionHeading("Research direction")}
-          <div class="discipline-grid">
-            <div class="discipline-item">
-              <span class="discipline-number">01</span>
-              <h3>Forecasting</h3>
-              <p>Investigating machine learning methods to predict renewable generation and energy demand.</p>
-            </div>
-            <div class="discipline-item">
-              <span class="discipline-number">02</span>
-              <h3>Optimization & Control</h3>
-              <p>Exploring optimization and reinforcement learning for coordinated resource management.</p>
-            </div>
-          </div>
-        </section>
-      </section>`;
-  }
-
-  /* ---------------------------------------------------------
-     ARTICLES
-  --------------------------------------------------------- */
-
-  function renderArticles() {
-    return `
-      <section class="page-section">
-        ${pageHeading("WRITING & KNOWLEDGE", "Articles<span class='heading-period'>.</span>", "Notes, ideas and technical knowledge.")}
-
-        <div class="collection-list">
-          ${articles.length ? articles.map((article, index) => {
-            const title = text(article.title || article.name, "Untitled article");
-            const url = safeURL(article.link || article.url);
-            return `
-              <article class="collection-item reveal">
-                <span class="collection-number">${String(index + 1).padStart(2, "0")}</span>
-                <div class="collection-content">
-                  <span class="collection-meta">${escapeHTML(text(article.date || article.category || article.readTime))}</span>
-                  <h2>${escapeHTML(title)}</h2>
-                  <p>${escapeHTML(text(article.description || article.excerpt))}</p>
-                </div>
-                ${url
-                  ? externalLink(url, "Read article", "text-action")
-                  : `<span class="project-unavailable">Coming soon</span>`
-                }
-              </article>`;
-          }).join("") : emptyState("No articles yet", "New articles will appear here.")}
-        </div>
-      </section>`;
-  }
-
-  /* ---------------------------------------------------------
-     BOOKS
-  --------------------------------------------------------- */
-
-  function renderBooks() {
-    return `
-      <section class="page-section">
-        ${pageHeading("READING LIST", "Books<span class='heading-period'>.</span>", "Books and resources that contribute to my learning.")}
-
-        <div class="books-grid">
-          ${books.length ? books.map((book, index) => {
-            const title = text(book.title || book.name, "Untitled book");
-            const author = text(book.author, "Author not specified");
-            const url = safeURL(book.link || book.url);
-            const cover = safeURL(book.image || book.cover);
-
-            return `
-              <article class="book-card reveal">
-                <div class="book-cover">
-                  ${cover
-                    ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(title)} book cover" loading="lazy">`
-                    : `<span class="book-cover-placeholder">BOOK<br>${String(index + 1).padStart(2, "0")}</span>`
-                  }
-                </div>
-                <div class="book-info">
-                  <h2>${escapeHTML(title)}</h2>
-                  <p>${escapeHTML(author)}</p>
-                  ${book.status ? `<span class="book-status">${escapeHTML(book.status)}</span>` : ""}
-                  ${url ? externalLink(url, "Explore book", "text-action") : ""}
-                </div>
-              </article>`;
-          }).join("") : emptyState("Reading list is empty", "Books will be added here soon.")}
-        </div>
-      </section>`;
-  }
-
-  /* ---------------------------------------------------------
-     CV
-  --------------------------------------------------------- */
-
-  function renderCV() {
-    const cv = DATA.cv || {};
-    const file = safeURL(cv.file || cv.url || DATA.cvFile || "assets/files/cv.pdf");
-
-    return `
-      <section class="page-section">
-        ${pageHeading("CURRICULUM VITAE", "CV<span class='heading-period'>.</span>", "Education, experience and technical background.")}
-
-        <div class="cv-panel reveal">
-          <div class="cv-panel-content">
-            <span class="eyebrow">KOMIL KHAIRULLOEV</span>
-            <h2>Electrical & Electronic Engineering<br>Software Development</h2>
-            <p>${escapeHTML(text(
-              cv.description,
-              "A concise overview of my education, technical skills, projects and experience."
-            ))}</p>
-            <div class="cv-actions">
-              ${file
-                ? `<a class="button-primary" href="${escapeHTML(file)}"
-                     target="_blank" rel="noopener noreferrer">
-                     View CV <span aria-hidden="true">↗</span>
-                   </a>
-                   <a class="button-secondary" href="${escapeHTML(file)}" download>
-                     Download PDF ↓
-                   </a>`
-                : `<span class="project-unavailable">CV file not available</span>`
-              }
-            </div>
-          </div>
-          <div class="cv-mark" aria-hidden="true">CV<span>.</span></div>
-        </div>
-      </section>`;
-  }
-
-  /* ---------------------------------------------------------
-     CONTACT
-  --------------------------------------------------------- */
-
-  function renderContact() {
-    const email = text(contact.email || profile.email || DATA.email);
-    const telegram = safeURL(contact.telegram || profile.telegram || DATA.telegram);
-    const linkedin = safeURL(contact.linkedin || profile.linkedin || DATA.linkedin);
-    const github = safeURL(contact.github || profile.github || DATA.github);
-
-    return `
-      <section class="page-section contact-page">
-        ${pageHeading("GET IN TOUCH", "Contact<span class='heading-period'>.</span>", "Have an idea, opportunity or question? Let's connect.")}
-
-        <div class="contact-layout">
-          <div class="contact-main reveal">
-            <span class="eyebrow">LET'S TALK</span>
-            <h2>Have something<br>in mind<span class="heading-period">?</span></h2>
-            <p>I'm open to discussing software development, engineering research and meaningful collaborations.</p>
-            ${email
-              ? `<a class="contact-email" href="mailto:${escapeHTML(email)}">${escapeHTML(email)} <span>↗</span></a>`
-              : ""}
-          </div>
-
-          <div class="contact-links reveal">
-            ${[
-              ["GitHub", github],
-              ["LinkedIn", linkedin],
-              ["Telegram", telegram],
-            ].filter(([, url]) => url).map(([name, url]) => `
-              <a class="contact-link" href="${escapeHTML(url)}"
-                target="_blank" rel="noopener noreferrer">
-                <span>${escapeHTML(name)}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            `).join("")}
-          </div>
-        </div>
-
-        ${email ? `
-          <button class="copy-email-button" type="button"
-            data-copy-email="${escapeHTML(email)}">
-            <span class="copy-icon" aria-hidden="true">▢</span>
-            Copy email address
-          </button>` : ""}
-        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
-      </section>`;
-  }
-
-  /* ---------------------------------------------------------
-     PAGE ROUTER
-  --------------------------------------------------------- */
-
-  const pageRenderers = {
-    home: renderHome,
-    about: renderAbout,
-    skills: renderSkills,
-    projects: renderProjectsPage,
-    research: renderResearch,
-    articles: renderArticles,
-    books: renderBooks,
-    cv: renderCV,
-    contact: renderContact,
-  };
-
-  function renderPage() {
-    const renderer = pageRenderers[page] || renderHome;
-    main.innerHTML = renderer();
-    document.body.dataset.page = page;
-    document.title = `${page === "home" ? "KomilDev" : `${page[0].toUpperCase()}${page.slice(1)} — KomilDev`}`;
-    initProjects();
-    initReveal();
-  }
-
-  /* ---------------------------------------------------------
-     MOBILE NAVIGATION
-  --------------------------------------------------------- */
-
-  function initNavigation() {
-    const toggle = $(".menu-toggle");
-    const mobileNav = $("#mobile-navigation");
-
-    if (!toggle || !mobileNav) return;
-
-    const closeMenu = () => {
-      mobileNav.hidden = true;
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation menu");
-      document.body.classList.remove("menu-open");
-    };
-
-    toggle.addEventListener("click", () => {
-      const isOpen = toggle.getAttribute("aria-expanded") === "true";
-
-      if (isOpen) {
-        closeMenu();
-      } else {
-        mobileNav.hidden = false;
-        toggle.setAttribute("aria-expanded", "true");
-        toggle.setAttribute("aria-label", "Close navigation menu");
-        document.body.classList.add("menu-open");
-      }
-    });
-
-    $$(".nav-link", mobileNav).forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 900) closeMenu();
-    });
-  }
-
-  /* ---------------------------------------------------------
-     REVEAL ANIMATIONS
-  --------------------------------------------------------- */
-
-  function initReveal() {
-    const elements = $$(".reveal:not(.is-visible)");
-
-    if (!("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries, instance) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        instance.unobserve(entry.target);
-      });
-    }, { threshold: 0.08 });
-
-    elements.forEach((element) => observer.observe(element));
-  }
-
-  /* ---------------------------------------------------------
-     CONTACT ACTIONS
-  --------------------------------------------------------- */
-
-  function initCopyEmail() {
-    const button = $("[data-copy-email]");
-    const feedback = $("#copy-feedback");
-    if (!button) return;
-
-    button.addEventListener("click", async () => {
-      const email = button.dataset.copyEmail;
-      if (!email) return;
-
-      try {
-        await navigator.clipboard.writeText(email);
-        if (feedback) feedback.textContent = "Email address copied.";
-      } catch {
-        if (feedback) {
-          feedback.textContent = `Email: ${email}`;
-        }
-      }
-    });
-  }
-
-  /* ---------------------------------------------------------
-     SCROLL TO TOP
-  --------------------------------------------------------- */
-
-  function initScrollTop() {
-    const button = document.createElement("button");
-    button.className = "scroll-top";
-    button.type = "button";
-    button.setAttribute("aria-label", "Scroll to top");
-    button.innerHTML = "↑";
-    document.body.appendChild(button);
-
-    const update = () => {
-      button.classList.toggle("visible", window.scrollY > 500);
-    };
-
-    window.addEventListener("scroll", update, { passive: true });
-    button.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    update();
-  }
-
-  /* ---------------------------------------------------------
-     INITIALIZE
-  --------------------------------------------------------- */
-
-  renderHeader();
-  renderFooter();
-  renderPage();
-  initTheme();
-  initNavigation();
-  initCopyEmail();
-  initScrollTop();
-
-  console.info("KomilDev portfolio initialized:", page);
-})();
+      <h3>${book.title}</h3>
+      <p>${book.author || "Unknown author"}</p>
+      <span>${book.category || "Uncategorized"}</span>
+      <span>${book.status || "Not specified"}</span>
+      <p>${book.description || ""}</p>
+    </article>
+  `,
+    )
+    .join("");
+}
