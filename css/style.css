@@ -23,7 +23,11 @@ html {
 }
 
 body {
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
   color: var(--ink);
   font-family: var(--sans);
@@ -219,7 +223,7 @@ a {
 
 .page-shell {
   width: min(680px, calc(100% - 40px));
-  min-height: calc(100dvh - 150px);
+  flex: 1 0 auto;
   margin: 0 auto;
   padding-top: 90px;
 }
@@ -974,6 +978,8 @@ p {
 
 .site-footer {
   width: 100%;
+  flex: 0 0 auto;
+  margin-top: auto;
   background: #ffffff;
 }
 
@@ -1062,9 +1068,18 @@ p {
     gap: 10px;
   }
 
-  .nav-link {
-    font-size: 10px;
-  }
+.nav-link {
+  padding: 10px 4px;
+  border-bottom: 0;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link[aria-current="page"] {
+  text-decoration: none;
+}
 
   .split-section {
     gap: 28px;
@@ -1115,15 +1130,18 @@ p {
     gap: 0 10px;
   }
 
-  .nav-link {
-    padding: 10px 4px;
-    border-bottom: 1px solid var(--line);
-    font-size: 12px;
-  }
+.nav-link {
+  padding: 10px 4px;
+  border-bottom: 0;
+  text-decoration: none;
+  font-size: 12px;
+}
 
-  .nav-link[aria-current="page"]::after {
-    display: none;
-  }
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link[aria-current="page"] {
+  text-decoration: none;
+}
 
   .page-shell {
     min-height: calc(100dvh - 148px);
