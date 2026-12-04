@@ -26,7 +26,7 @@ window.KOMILDEV_DATA = {
       ],
     },
   ],
- 
+
 projects: [
   {
     name: "Lenta Brilliant",
@@ -54,32 +54,59 @@ projects: [
     ],
     role: "Full-Stack Developer",
     status: "Development",
-    link: ""
+    link: "https://lenta-brilliant.onrender.com/"
   },
 
   {
     name: "QURILISH.RU",
     number: "02",
-    category: "Web Development",
+    category: "Construction / Full-Stack Development",
     description:
-      "A web development project. Detailed product specifications and implemented functionality are currently being documented.",
-    features: [],
-    technologies: [],
-    role: "Developer",
-    status: "Details pending",
+      "A digital platform for a construction business, designed to present company information, construction services, and business activities while supporting customer communication and administrative operations.",
+    features: [
+      "Construction company information",
+      "Services and project presentation",
+      "Construction process information",
+      "Admin dashboard",
+      "Customer messages",
+      "Telegram bot integration",
+      "Multilingual interface",
+      "Light and dark themes",
+      "Business settings management"
+    ],
+    technologies: [
+      "HTML",
+      "Tailwind CSS",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "Python",
+      "JSON Database"
+    ],
+    role: "Full-Stack Developer",
+    status: "Development",
     link: ""
   },
 
   {
     name: "Furniglass",
     number: "03",
-    category: "Web Development",
+    category: "Furniture Industry / Web Development",
     description:
-      "A digital project developed for the Furniglass brand. Detailed project information and functionality are being documented.",
-    features: [],
+      "A digital platform for a furniture manufacturing company specializing in furniture products and solutions. The project focuses on presenting the company's products, showcasing its work, and establishing an online presence.",
+    features: [
+      "Furniture product catalog",
+      "Product and collection presentation",
+      "Company profile and information",
+      "Product image gallery",
+      "Furniture category organization",
+      "Customer inquiry section",
+      "Contact information",
+      "Responsive interface"
+    ],
     technologies: [],
     role: "Frontend Developer",
-    status: "Details pending",
+    status: "Development",
     link: ""
   },
 
@@ -116,55 +143,90 @@ projects: [
   {
     name: "Studyfans",
     number: "05",
-    category: "Web Development",
+    category: "Consulting / Web Development",
     description:
-      "A web development project. Detailed project purpose, features, and technical specifications are being documented.",
-    features: [],
+      "A digital platform for a consulting firm, designed to introduce its services, provide information to potential clients, and simplify communication between the company and its customers.",
+    features: [
+      "Consulting services presentation",
+      "Company profile and information",
+      "Service descriptions",
+      "Consultation inquiry section",
+      "Customer contact information",
+      "Responsive interface",
+      "Online communication"
+    ],
     technologies: [],
-    role: "Developer",
-    status: "Details pending",
+    role: "Web Developer",
+    status: "Development",
     link: ""
   },
 
   {
     name: "Muhibacademy",
     number: "06",
-    category: "Web Development / Education",
+    category: "Education / E-Learning / Full-Stack Development",
     description:
-      "An education-related digital project. Detailed platform functionality and implementation information are being documented.",
-    features: [],
+      "An online education platform designed to present and sell educational courses. The website provides a digital space for students to explore available courses and access educational offerings.",
+    features: [
+      "Online course catalog",
+      "Course details and descriptions",
+      "Course pricing and presentation",
+      "Online course sales",
+      "Student registration interface",
+      "Educational content presentation",
+      "Instructor and academy information",
+      "Responsive interface"
+    ],
     technologies: [],
-    role: "Developer",
-    status: "Details pending",
+    role: "Full-Stack Developer",
+    status: "Development",
     link: ""
   },
 
   {
     name: "hmmexport",
     number: "07",
-    category: "Web Development",
+    category: "Agriculture / Food Export / Web Development",
     description:
-      "A digital project. Detailed information about its business purpose, features, and implementation is being documented.",
-    features: [],
+      "A business website for a company specializing in dried fruit products and export activities. The platform focuses on presenting product varieties, introducing the company, and supporting international business inquiries.",
+    features: [
+      "Dried fruit product catalog",
+      "Product images and descriptions",
+      "Company profile",
+      "Product category presentation",
+      "Export business information",
+      "Customer inquiry section",
+      "Contact information",
+      "Responsive interface"
+    ],
     technologies: [],
-    role: "Developer",
-    status: "Details pending",
+    role: "Web Developer",
+    status: "Development",
     link: ""
   },
 
   {
     name: "AZB",
     number: "08",
-    category: "Web Development",
+    category: "Food Industry / Business Web Development",
     description:
-      "A digital project currently listed in the KomilDev portfolio. Additional technical and functional details are pending.",
-    features: [],
+      "A digital business platform for a company in the dried fruit industry. The website is intended to introduce the company, showcase its products, and provide an online communication channel for potential customers and business partners.",
+    features: [
+      "Product presentation",
+      "Product catalog",
+      "Company information",
+      "Product image gallery",
+      "Business inquiry section",
+      "Customer contact information",
+      "Responsive interface"
+    ],
     technologies: [],
-    role: "Developer",
-    status: "Details pending",
+    role: "Web Developer",
+    status: "Development",
     link: ""
   }
 ],
+
 
   articles: [],
   
