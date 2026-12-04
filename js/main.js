@@ -597,12 +597,12 @@
           </p>
 
           <div class="tag-list">
-            <span class="tag">DERs</span>
-            <span class="tag">Smart Grid</span>
-            <span class="tag">MicroGrid</span>
-            <span class="tag">VPP Architecy</span>
-            <span class="tag">Controller</span>
-            <span class="tag">VPP</span>
+            <span class="tag">Solar PV</span>
+            <span class="tag">Wind</span>
+            <span class="tag">BESS</span>
+            <span class="tag">EV</span>
+            <span class="tag">Smart loads</span>
+            <span class="tag">Navoi, Uzbekistan</span>
           </div>
 
         </div>
