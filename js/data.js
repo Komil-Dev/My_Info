@@ -1,3 +1,4 @@
+
 window.KOMILDEV_DATA = {
   navigation: [
     { label: "Home", file: "index.html", key: "home" },
@@ -8,13 +9,37 @@ window.KOMILDEV_DATA = {
     { label: "Books", file: "books.html", key: "books" },
     { label: "Articles", file: "articles.html", key: "articles" },
     { label: "CV", file: "cv.html", key: "cv" },
-    { label: "Contact", file: "contact.html", key: "contact" },
+    { label: "Contact", file: "contact.html", key: "contact" }
   ],
+
+  profile: {
+    name: "Komil Khayrulloev",
+    brand: "KomilDev",
+    role: "Frontend Engineer · Electrical & Electronic Engineering Student · VPP Researcher",
+    location: "Busan, South Korea",
+    email: "",
+    phone: "",
+    whatsapp: "",
+    availability: "Open to selected opportunities"
+  },
+
   skills: [
-    { category: "Frontend development", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Next.js", "Tailwind CSS"] },
-    { category: "Programming", items: ["Python", "JavaScript"] },
-    { category: "Machine Learning", items: ["Machine Learning", "Reinforcement Learning"] },
-    { category: "Tools", items: ["Git", "GitHub", "VS Code", "Figma", "Claude", "ChatGPT", "Cursor"] },
+    {
+      category: "Frontend development",
+      items: ["HTML5", "CSS3", "JavaScript", "React.js", "Next.js", "Tailwind CSS"]
+    },
+    {
+      category: "Programming",
+      items: ["Python", "JavaScript"]
+    },
+    {
+      category: "Machine Learning",
+      items: ["Machine Learning", "Reinforcement Learning"]
+    },
+    {
+      category: "Tools",
+      items: ["Git", "GitHub", "VS Code", "Figma", "Claude", "ChatGPT", "Cursor"]
+    },
     {
       category: "Interests",
       items: [
@@ -22,292 +47,294 @@ window.KOMILDEV_DATA = {
         "Database and API integration",
         "Business automation",
         "Artificial Intelligence",
-        "Machine Learning",
-      ],
-    },
+        "Machine Learning"
+      ]
+    }
   ],
 
-projects: [
-  {
-    name: "Lenta Brilliant",
-    number: "01",
-    category: "E-Commerce / Full-Stack Development",
-    description:
-      "An e-commerce platform for a business specializing in graduation ribbons and accessories. The project focuses on digital product presentation, order management, and business process automation.",
-    features: [
-      "Product catalog and management",
-      "Order management",
-      "Admin dashboard",
-      "Customer messages",
-      "Telegram bot integration",
-      "Multilingual interface",
-      "Light and dark themes",
-      "Business settings management"
-    ],
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Node.js",
-      "Express.js",
-      "JSON Database"
-    ],
-    role: "Full-Stack Developer",
-    status: "Development",
-    link: "https://lenta-brilliant.onrender.com/"
-  },
-
-  {
-    name: "QURILISH.RU",
-    number: "02",
-    category: "Construction / Full-Stack Development",
-    description:
-      "A digital platform for a construction business, designed to present company information, construction services, and business activities while supporting customer communication and administrative operations.",
-    features: [
-      "Construction company information",
-      "Services and project presentation",
-      "Construction process information",
-      "Admin dashboard",
-      "Customer messages",
-      "Telegram bot integration",
-      "Multilingual interface",
-      "Light and dark themes",
-      "Business settings management"
-    ],
-    technologies: [
-      "HTML",
-      "Tailwind CSS",
-      "JavaScript",
-      "Node.js",
-      "Express.js",
-      "Python",
-      "JSON Database"
-    ],
-    role: "Full-Stack Developer",
-    status: "Development",
-    link: ""
-  },
-
-  {
-    name: "Furniglass",
-    number: "03",
-    category: "Furniture Industry / Web Development",
-    description:
-      "A digital platform for a furniture manufacturing company specializing in furniture products and solutions. The project focuses on presenting the company's products, showcasing its work, and establishing an online presence.",
-    features: [
-      "Furniture product catalog",
-      "Product and collection presentation",
-      "Company profile and information",
-      "Product image gallery",
-      "Furniture category organization",
-      "Customer inquiry section",
-      "Contact information",
-      "Responsive interface"
-    ],
-    technologies: [],
-    role: "Frontend Developer",
-    status: "Development",
-    link: ""
-  },
-
-  {
-    name: "Sell AI",
-    number: "04",
-    category: "Artificial Intelligence / SaaS",
-    description:
-      "An AI-powered business management platform designed to help businesses manage customer communication and sales through Telegram and Instagram.",
-    features: [
-      "AI-powered customer communication",
-      "Telegram bot integration",
-      "Telegram groups and channels support",
-      "Instagram communication",
-      "Automated sales conversations",
-      "Product image handling",
-      "Order processing and admin notifications",
-      "Multi-business workspace concept",
-      "Hybrid cloud architecture"
-    ],
-    technologies: [
-      "Next.js",
-      "React",
-      "Supabase",
-      "Artificial Intelligence",
-      "Large Language Models",
-      "API Integration"
-    ],
-    role: "Founder / Developer",
-    status: "Prototype / Development",
-    link: ""
-  },
-
-  {
-    name: "Studyfans",
-    number: "05",
-    category: "Consulting / Web Development",
-    description:
-      "A digital platform for a consulting firm, designed to introduce its services, provide information to potential clients, and simplify communication between the company and its customers.",
-    features: [
-      "Consulting services presentation",
-      "Company profile and information",
-      "Service descriptions",
-      "Consultation inquiry section",
-      "Customer contact information",
-      "Responsive interface",
-      "Online communication"
-    ],
-    technologies: [],
-    role: "Web Developer",
-    status: "Development",
-    link: ""
-  },
-
-  {
-    name: "Muhibacademy",
-    number: "06",
-    category: "Education / E-Learning / Full-Stack Development",
-    description:
-      "An online education platform designed to present and sell educational courses. The website provides a digital space for students to explore available courses and access educational offerings.",
-    features: [
-      "Online course catalog",
-      "Course details and descriptions",
-      "Course pricing and presentation",
-      "Online course sales",
-      "Student registration interface",
-      "Educational content presentation",
-      "Instructor and academy information",
-      "Responsive interface"
-    ],
-    technologies: [],
-    role: "Full-Stack Developer",
-    status: "Development",
-    link: ""
-  },
-
-  {
-    name: "hmmexport",
-    number: "07",
-    category: "Agriculture / Food Export / Web Development",
-    description:
-      "A business website for a company specializing in dried fruit products and export activities. The platform focuses on presenting product varieties, introducing the company, and supporting international business inquiries.",
-    features: [
-      "Dried fruit product catalog",
-      "Product images and descriptions",
-      "Company profile",
-      "Product category presentation",
-      "Export business information",
-      "Customer inquiry section",
-      "Contact information",
-      "Responsive interface"
-    ],
-    technologies: [],
-    role: "Web Developer",
-    status: "Development",
-    link: ""
-  },
-
-  {
-    name: "AZB",
-    number: "08",
-    category: "Food Industry / Business Web Development",
-    description:
-      "A digital business platform for a company in the dried fruit industry. The website is intended to introduce the company, showcase its products, and provide an online communication channel for potential customers and business partners.",
-    features: [
-      "Product presentation",
-      "Product catalog",
-      "Company information",
-      "Product image gallery",
-      "Business inquiry section",
-      "Customer contact information",
-      "Responsive interface"
-    ],
-    technologies: [],
-    role: "Web Developer",
-    status: "Development",
-    link: ""
-  }
-],
-
+  projects: [
+    {
+      name: "Lenta Brilliant",
+      number: "01",
+      category: "E-Commerce / Full-Stack Development",
+      description: "An e-commerce platform for a business specializing in graduation ribbons and accessories. The project focuses on digital product presentation, order management, and business process automation.",
+      features: [
+        "Product catalog and management",
+        "Order management",
+        "Admin dashboard",
+        "Customer messages",
+        "Telegram bot integration",
+        "Multilingual interface",
+        "Light and dark themes",
+        "Business settings management"
+      ],
+      technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "JSON Database"],
+      role: "Full-Stack Developer",
+      status: "Development",
+      link: "https://lenta-brilliant.onrender.com/"
+    },
+    {
+      name: "QURILISH.RU",
+      number: "02",
+      category: "Construction / Full-Stack Development",
+      description: "A digital platform for a construction business, designed to present company information, construction services, and business activities while supporting customer communication and administrative operations.",
+      features: [
+        "Construction company information",
+        "Services and project presentation",
+        "Construction process information",
+        "Admin dashboard",
+        "Customer messages",
+        "Telegram bot integration",
+        "Multilingual interface",
+        "Light and dark themes",
+        "Business settings management"
+      ],
+      technologies: ["HTML", "Tailwind CSS", "JavaScript", "Node.js", "Express.js", "Python", "JSON Database"],
+      role: "Full-Stack Developer",
+      status: "Development",
+      link: ""
+    },
+    {
+      name: "Furniglass",
+      number: "03",
+      category: "Furniture Industry / Web Development",
+      description: "A digital platform for a furniture manufacturing company specializing in furniture products and solutions. The project focuses on presenting the company's products, showcasing its work, and establishing an online presence.",
+      features: [
+        "Furniture product catalog",
+        "Product and collection presentation",
+        "Company profile and information",
+        "Product image gallery",
+        "Furniture category organization",
+        "Customer inquiry section",
+        "Contact information",
+        "Responsive interface"
+      ],
+      technologies: [],
+      role: "Frontend Developer",
+      status: "Development",
+      link: ""
+    },
+    {
+      name: "Sell AI",
+      number: "04",
+      category: "Artificial Intelligence / SaaS",
+      description: "An AI-powered business management platform designed to help businesses manage customer communication and sales through Telegram and Instagram.",
+      features: [
+        "AI-powered customer communication",
+        "Telegram bot integration",
+        "Telegram groups and channels support",
+        "Instagram communication",
+        "Automated sales conversations",
+        "Product image handling",
+        "Order processing and admin notifications",
+        "Multi-business workspace concept",
+        "Hybrid cloud architecture"
+      ],
+      technologies: ["Next.js", "React", "Supabase", "Artificial Intelligence", "Large Language Models", "API Integration"],
+      role: "Founder / Developer",
+      status: "Prototype / Development",
+      link: ""
+    },
+    {
+      name: "Studyfans",
+      number: "05",
+      category: "Consulting / Web Development",
+      description: "A digital platform for a consulting firm, designed to introduce its services, provide information to potential clients, and simplify communication between the company and its customers.",
+      features: [
+        "Consulting services presentation",
+        "Company profile and information",
+        "Service descriptions",
+        "Consultation inquiry section",
+        "Customer contact information",
+        "Responsive interface",
+        "Online communication"
+      ],
+      technologies: [],
+      role: "Web Developer",
+      status: "Development",
+      link: ""
+    },
+    {
+      name: "Muhibacademy",
+      number: "06",
+      category: "Education / E-Learning / Full-Stack Development",
+      description: "An online education platform designed to present and sell educational courses. The website provides a digital space for students to explore available courses and access educational offerings.",
+      features: [
+        "Online course catalog",
+        "Course details and descriptions",
+        "Course pricing and presentation",
+        "Online course sales",
+        "Student registration interface",
+        "Educational content presentation",
+        "Instructor and academy information",
+        "Responsive interface"
+      ],
+      technologies: [],
+      role: "Full-Stack Developer",
+      status: "Development",
+      link: ""
+    },
+    {
+      name: "hmmexport",
+      number: "07",
+      category: "Agriculture / Food Export / Web Development",
+      description: "A business website for a company specializing in dried fruit products and export activities. The platform focuses on presenting product varieties, introducing the company, and supporting international business inquiries.",
+      features: [
+        "Dried fruit product catalog",
+        "Product images and descriptions",
+        "Company profile",
+        "Product category presentation",
+        "Export business information",
+        "Customer inquiry section",
+        "Contact information",
+        "Responsive interface"
+      ],
+      technologies: [],
+      role: "Web Developer",
+      status: "Development",
+      link: ""
+    },
+    {
+      name: "AZB",
+      number: "08",
+      category: "Food Industry / Business Web Development",
+      description: "A digital business platform for a company in the dried fruit industry. The website is intended to introduce the company, showcase its products, and provide an online communication channel for potential customers and business partners.",
+      features: [
+        "Product presentation",
+        "Product catalog",
+        "Company information",
+        "Product image gallery",
+        "Business inquiry section",
+        "Customer contact information",
+        "Responsive interface"
+      ],
+      technologies: [],
+      role: "Web Developer",
+      status: "Development",
+      link: ""
+    }
+  ],
 
   articles: [],
-  
-books: [
-  {
-    title: "The Psychology of Money",
-    author: "Morgan Housel",
-    category: "Finance",
-    status: "Completed",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT12oPxNncM810PNOrEDh-ESbXK1aW9N_M_eV8N0xc_Qw&s=10",
-    description:
-      "A collection of lessons about wealth, greed, happiness, and how people think about money."
-  },
-  {
-    title: "Atomic Habits",
-    author: "James Clear",
-    category: "Self-development",
-    status: "Completed",
-    cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
-    description:
-      "A practical guide to building good habits, breaking bad ones, and making small improvements every day."
-  },
-  {
-    title: "The 7 Habits of Highly Effective People",
-    author: "Stephen R. Covey",
-    category: "Self-development",
-    status: "Completed",
-    cover: "https://covers.openlibrary.org/b/isbn/9781982137274-L.jpg",
-    description:
-      "Timeless principles for personal growth, leadership, productivity, and effective relationships."
-  },
-  {
-    title: "Harvard Method",
-    author: "Not specified",
-    category: "Education",
-    status: "Completed",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj6A5hvGMakhLrzLTBTGhq_Pg7uVwwp0NF0_LWA1StiQ&s=10",
-    description:
-      "A book in my reading collection. More details about this edition will be added later."
-  },
-  {
-    title: "NOLdan BIRga",
-    author: "Peter Thiel & Blake Masters",
-    category: "Business",
-    status: "Completed",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTwV3mYVHwVDXXWZEAJue4J_Z4S8QqQFB3IwSUJjVzzE5llTpl1C7ZkK8&s=10",
-    description:
-      "A book about startups, innovation, entrepreneurship, and creating something completely new instead of simply copying existing ideas."
-  },
-  {
-    title: "Alkimyogar",
-    author: "Paulo Coelho",
-    category: "Novel",
-    status: "Completed",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3vslzhuyoju-jIOiBjl3eOTnOeaopW5OHMD5g2KosdQ&s=10",
-    description:
-      "The journey of Santiago, a young shepherd who follows his dreams and discovers the meaning of life, purpose, and destiny."
-  },
-  {
-    title: "O'tgan Kunlar",
-    author: "Abdulla Qodiriy",
-    category: "Historical Novel",
-    status: "Completed",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyssmhgQefaKHIj4EL-1-yT4ckX9XEF5vdHniYDjb69g&s=10",
-    description:
-      "A classic Uzbek historical novel portraying love, family, society, and life in Turkestan through the story of Otabek and Kumush."
-  }
-],
+
+  books: [
+    {
+      id: "book-01",
+      title: "The Psychology of Money",
+      author: "Morgan Housel",
+      category: "Finance",
+      status: "completed",
+      progress: 100,
+      currentPage: 0,
+      totalPages: 0,
+      startedAt: "",
+      completedAt: "",
+      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT12oPxNncM810PNOrEDh-ESbXK1aW9N_M_eV8N0xc_Qw&s=10",
+      description: "A collection of lessons about wealth, greed, happiness, and how people think about money.",
+      notes: "Completed."
+    },
+    {
+      id: "book-02",
+      title: "Atomic Habits",
+      author: "James Clear",
+      category: "Self-development",
+      status: "completed",
+      progress: 100,
+      currentPage: 0,
+      totalPages: 0,
+      startedAt: "",
+      completedAt: "",
+      cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+      description: "A practical guide to building good habits, breaking bad ones, and making small improvements every day.",
+      notes: "Completed."
+    },
+    {
+      id: "book-03",
+      title: "The 7 Habits of Highly Effective People",
+      author: "Stephen R. Covey",
+      category: "Self-development",
+      status: "completed",
+      progress: 100,
+      currentPage: 0,
+      totalPages: 0,
+      startedAt: "",
+      completedAt: "",
+      cover: "https://covers.openlibrary.org/b/isbn/9781982137274-L.jpg",
+      description: "Timeless principles for personal growth, leadership, productivity, and effective relationships.",
+      notes: "Completed."
+    },
+    {
+      id: "book-04",
+      title: "Harvard Method",
+      author: "Not specified",
+      category: "Education",
+      status: "completed",
+      progress: 100,
+      currentPage: 0,
+      totalPages: 0,
+      startedAt: "",
+      completedAt: "",
+      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj6A5hvGMakhLrzLTBTGhq_Pg7uVwwp0NF0_LWA1StiQ&s=10",
+      description: "A book in my reading collection. More details about this edition will be added later.",
+      notes: "Completed."
+    },
+    {
+      id: "book-05",
+      title: "NOLdan BIRga",
+      author: "Peter Thiel & Blake Masters",
+      category: "Business",
+      status: "completed",
+      progress: 100,
+      currentPage: 0,
+      totalPages: 0,
+      startedAt: "",
+      completedAt: "",
+      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTwV3mYVHwVDXXWZEAJue4J_Z4S8QqQFB3IwSUJjVzzE5llTpl1C7ZkK8&s=10",
+      description: "A book about startups, innovation, entrepreneurship, and creating something completely new instead of simply copying existing ideas.",
+      notes: "Completed."
+    },
+    {
+      id: "book-06",
+      title: "Alkimyogar",
+      author: "Paulo Coelho",
+      category: "Novel",
+      status: "completed",
+      progress: 100,
+      currentPage: 0,
+      totalPages: 0,
+      startedAt: "",
+      completedAt: "",
+      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3vslzhuyoju-jIOiBjl3eOTnOeaopW5OHMD5g2KosdQ&s=10",
+      description: "The journey of Santiago, a young shepherd who follows his dreams and discovers the meaning of life, purpose, and destiny.",
+      notes: "Completed."
+    },
+    {
+      id: "book-07",
+      title: "O'tgan Kunlar",
+      author: "Abdulla Qodiriy",
+      category: "Historical Novel",
+      status: "completed",
+      progress: 100,
+      currentPage: 0,
+      totalPages: 0,
+      startedAt: "",
+      completedAt: "",
+      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyssmhgQefaKHIj4EL-1-yT4ckX9XEF5vdHniYDjb69g&s=10",
+      description: "A classic Uzbek historical novel portraying love, family, society, and life in Turkestan through the story of Otabek and Kumush.",
+      notes: "Completed."
+    }
+  ],
 
   research: {
-    title:
-      "Development of an AI-Based Virtual Power Plant for Optimal Integration and Management of Renewable Energy Resources in Korea",
+    title: "Development of an AI-Based Virtual Power Plant for Optimal Integration and Management of Renewable Energy Resources in Korea",
     stage: "Ongoing research",
-    focus:
-      "The concept initially focuses on DERs and considers solar PV, wind, battery energy storage systems (BESS), electric vehicles (EV), and smart loads.",
+    focus: "The concept initially focuses on DERs and considers solar PV, wind, battery energy storage systems (BESS), electric vehicles (EV), and smart loads.",
     architecture: [
       "Energy Resources",
       "Communication Layer",
       "VPP Controller",
       "Forecasting & Optimization",
-      "Grid / Market",
+      "Grid / Market"
     ],
     areas: [
       "Virtual Power Plant Architecture",
@@ -320,36 +347,53 @@ books: [
       "Reinforcement Learning",
       "Optimization Methods",
       "Risk Handling",
-      "System Validation",
-    ],
+      "System Validation"
+    ]
   },
+
   cv: {
     education: {
       organization: "Youngsan University",
       role: "Electrical and Electronic Engineering",
       place: "Busan, South Korea",
-      period: "2025–Present",
+      period: "2025–Present"
     },
     experience: [
       { organization: "NURKOM", role: "Frontend Engineer" },
-      { organization: "Ilmla", role: "Frontend Development Student & Instructor" },
+      { organization: "Ilmla", role: "Frontend Development Student & Instructor" }
     ],
     languages: [
       ["Uzbek", "Native"],
       ["English", "Upper-Intermediate"],
       ["Korean", "Middle"],
-      ["Turkish", "Learning"],
-    ],
+      ["Turkish", "Learning"]
+    ]
   },
+
   contacts: [
-    { name: "GitHub", icon: "github", detail: "Code and project record", url: "https://github.com/Komil-Dev" },
-    { name: "Telegram", icon: "telegram", detail: "Direct contact", url: "https://t.me/KomilDev" },
+    {
+      name: "GitHub",
+      icon: "github",
+      detail: "Code and project record",
+      url: "https://github.com/Komil-Dev"
+    },
+    {
+      name: "Telegram",
+      icon: "telegram",
+      detail: "Direct contact",
+      url: "https://t.me/KomilDev"
+    },
     {
       name: "LinkedIn",
       icon: "linkedin",
       detail: "Professional profile",
-      url: "https://www.linkedin.com/in/komil-khayrulloyev-21b162340/",
+      url: "https://www.linkedin.com/in/komil-khayrulloyev-21b162340/"
     },
-    { name: "X", icon: "x", detail: "Follow on X", url: "https://x.com/komildev" },
-  ],
+    {
+      name: "X",
+      icon: "x",
+      detail: "Follow on X",
+      url: "https://x.com/komildev"
+    }
+  ]
 };
