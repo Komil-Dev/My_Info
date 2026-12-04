@@ -602,7 +602,7 @@
             <span class="tag">BESS</span>
             <span class="tag">EV</span>
             <span class="tag">Smart loads</span>
-            <span class="tag">Navoi, Uzbekistan</span>
+            <span class="tag">Jeju Island,Seoul,South Korea</span>
           </div>
 
         </div>
