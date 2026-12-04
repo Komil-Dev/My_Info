@@ -122,7 +122,7 @@ a {
   font-weight: 600;
 }
 
-/* PROFILE IMAGE IN HEADER */
+/* PROFILE IMAGE */
 
 .brand-avatar {
   width: 34px;
@@ -135,6 +135,8 @@ a {
   border-radius: 50%;
   background: #ffffff;
 }
+
+/* DESKTOP NAVIGATION */
 
 .nav-wrap {
   display: flex;
@@ -172,10 +174,12 @@ a {
   content: "";
 }
 
+/* MENU BUTTON */
+
 .menu-button {
   width: 36px;
   height: 36px;
-  display: grid;
+  display: none;
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -187,10 +191,6 @@ a {
 
 .menu-button:hover {
   transform: translateY(-1px);
-}
-
-.menu-button {
-  display: none;
 }
 
 .menu-glyph {
@@ -1068,18 +1068,9 @@ p {
     gap: 10px;
   }
 
-.nav-link {
-  padding: 10px 4px;
-  border-bottom: 0;
-  text-decoration: none;
-  font-size: 12px;
-}
-
-.nav-link:hover,
-.nav-link:focus-visible,
-.nav-link[aria-current="page"] {
-  text-decoration: none;
-}
+  .nav-link {
+    font-size: 10px;
+  }
 
   .split-section {
     gap: 28px;
@@ -1130,21 +1121,36 @@ p {
     gap: 0 10px;
   }
 
-.nav-link {
-  padding: 10px 4px;
-  border-bottom: 0;
-  text-decoration: none;
-  font-size: 12px;
-}
+  /* REMOVE ALL MOBILE NAV UNDERLINES AND HOVER EFFECTS */
 
-.nav-link:hover,
-.nav-link:focus-visible,
-.nav-link[aria-current="page"] {
-  text-decoration: none;
-}
+  .nav-link,
+  .nav-link:hover,
+  .nav-link:focus,
+  .nav-link:focus-visible,
+  .nav-link:active,
+  .nav-link[aria-current="page"] {
+    padding: 10px 4px;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    color: var(--muted) !important;
+    background: transparent !important;
+    transition: none !important;
+  }
+
+  .nav-link::before,
+  .nav-link::after,
+  .nav-link:hover::before,
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::before,
+  .nav-link[aria-current="page"]::after {
+    display: none !important;
+    content: none !important;
+  }
 
   .page-shell {
-    min-height: calc(100dvh - 148px);
+    flex: 1 0 auto;
     padding-top: 78px;
   }
 
@@ -1212,7 +1218,7 @@ p {
     border-left: 0;
   }
 
-  /* Keep footer items in one row on mobile */
+  /* MOBILE FOOTER */
 
   .footer-inner {
     min-height: 64px;
