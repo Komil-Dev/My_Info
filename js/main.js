@@ -10,45 +10,22 @@
   const header = `
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html" aria-label="KomilDev home">
-      <img
-        src="assets/images/photo_5226596907562508397_y.jpg"
-        alt="KomilDev profile"
-        class="brand-avatar"
-      />
-      <span>KomilDev</span>
-    </a>
-
-    <div class="nav-wrap" id="site-navigation">
-      <nav class="primary-nav" aria-label="Main navigation">
-        ${nav
-          .map(
-            (item) =>
-              `<a class="nav-link" href="${item.file}"${
-                page === item.key ? ' aria-current="page"' : ""
-              }>${item.label}</a>`,
-          )
-          .join("")}
-      </nav>
-    </div>
-
-    <button
-      class="menu-button"
-      type="button"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="site-navigation"
-    >
-      <span class="menu-glyph" aria-hidden="true">
-        <i></i><i></i><i></i>
-      </span>
-    </button>
-  </div>
-</header>`;
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Komil Dev home"><span class="brand-mark" aria-hidden="true">K</span><span>Komil Dev</span></a>
+        <div class="nav-wrap" id="site-navigation">
+          <nav class="primary-nav" aria-label="Main navigation">${nav
+            .map(
+              (item) =>
+                `<a class="nav-link" href="${item.file}"${page === item.key ? ' aria-current="page"' : ""}>${item.label}</a>`,
+            )
+            .join("")}</nav>
+        </div>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      </div>
+    </header>`;
   document.getElementById("site-header").innerHTML = header;
 
-  const footer = `<footer class="site-footer"><div class="footer-inner"><span>© ${new Date().getFullYear()} Komil Dev</span><nav class="footer-links" aria-label="Footer navigation">${link("about")} ${link("skills")} ${link("contact")}</nav><span>Busan, South Korea</span></div></footer>`;
+  const footer = `<footer class="site-footer"><div class="footer-inner"><span>©${new Date().getFullYear()} KomilDev</span><nav class="footer-links" aria-label="Footer navigation">${link("")} ${link("skills")} ${link("contact")}</nav><span>Busan, South Korea</span></div></footer>`;
   document.getElementById("site-footer").innerHTML = footer;
 
   const icons = {
@@ -113,7 +90,47 @@
     skills: `
       <div class="page-intro"><p class="eyebrow">02 / Skills</p><h1>Still learning. Building with care.</h1><p class="lead">A working picture of the areas I’m developing across software and electrical engineering.</p></div>
       ${data.skills.map((group) => `<section class="content-section split-section reveal"><span class="section-label">${group.category}</span><div class="tag-list">${group.items.map((skill) => `<span class="tag">${skill}</span>`).join("")}</div></section>`).join("")}
-      <section class="section split-section reveal"><span class="section-label">Languages</span><div><div class="stateline"><strong>Uzbek</strong><span>Native</span></div><div class="stateline"><strong>English</strong><span>Upper-Intermidiate</span></div><div class="stateline"><strong>Korean</strong><span>Middle</span></div></div></section>`,
+<section class="section split-section reveal">
+
+  <span class="section-label">Languages</span>
+
+  <div>
+
+    <div class="stateline">
+
+      <strong>Uzbek</strong>
+
+      <span>Native</span>
+
+    </div>
+
+    <div class="stateline">
+
+      <strong>English</strong>
+
+      <span>Upper-Intermediate</span>
+
+    </div>
+
+    <div class="stateline">
+
+      <strong>Korean</strong>
+
+      <span>Middle</span>
+
+    </div>
+
+    <div class="stateline">
+
+      <strong>Turkish</strong>
+
+      <span>Beginner</span>
+
+    </div>
+
+  </div>
+
+</section>
     projects: `
       <div class="page-intro"><p class="eyebrow">03 / Projects</p><h1>Work, with the context still to come.</h1><p class="lead">A record of named projects. Detailed descriptions and technology stacks have not yet been added, so nothing here is guessed.</p></div>
       <section class="content-section reveal"><div class="section-heading"><h2>Project index</h2><p data-filter-count>04 ENTRIES · DETAILS PENDING</p></div><label class="project-search-label" for="project-search">Find a project</label><input id="project-search" class="project-search" type="search" data-project-search placeholder="Search project names" autocomplete="off"><div class="project-list">${projectRows}</div><p class="filter-empty" data-filter-empty hidden>No projects match that search.</p><p class="body-copy" style="margin-top:25px">Project descriptions, roles, technologies, links, and completion states will be added when those details are available.</p></section>`,
