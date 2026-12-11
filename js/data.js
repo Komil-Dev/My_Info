@@ -17,9 +17,9 @@ window.KOMILDEV_DATA = {
     brand: "KomilDev",
     role: "Frontend Engineer · Electrical & Electronic Engineering Student · VPP Researcher",
     location: "Busan, South Korea",
-    email: "",
-    phone: "",
-    whatsapp: "",
+    email: "10252075@office.ysu.ac.kr",
+    phone: "+8201044097077",
+    whatsapp: "+8201044097077",
     availability: "Open to selected opportunities"
   },
 
