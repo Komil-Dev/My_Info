@@ -31,7 +31,7 @@ Python
 
 Git · GitHub · VS Code · Figma
 
-## Research
+
 
 **AI-Based Virtual Power Plant (VPP)**
 
@@ -50,7 +50,7 @@ _Research is currently ongoing._
 
 ## Connect With Me
 
-- **Portfolio:** https://komildev.onrender.com
+- **Portfolio:** https://komildev.vercel.app
 - **GitHub:** https://github.com/Komil-Dev
 - **Telegram:** https://t.me/KomilDev
 
