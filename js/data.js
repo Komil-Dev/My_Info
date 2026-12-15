@@ -405,7 +405,6 @@ window.KOMILDEV_DATA = {
   books: [
     {
       id: "book-01",
-      quote: "Wealth is what you don't see.",
       title: "The Psychology of Money",
       author: "Morgan Housel",
       category: "Finance",
@@ -422,7 +421,6 @@ window.KOMILDEV_DATA = {
 
     {
       id: "book-02",
-      quote: "Small changes, remarkable results.",
       title: "Atomic Habits",
       author: "James Clear",
       category: "Self-development",
@@ -439,7 +437,6 @@ window.KOMILDEV_DATA = {
 
     {
       id: "book-03",
-      quote: "Begin with the end in mind.",
       title: "The 7 Habits of Highly Effective People",
       author: "Stephen R. Covey",
       category: "Self-development",
@@ -472,7 +469,6 @@ window.KOMILDEV_DATA = {
 
     {
       id: "book-05",
-      quote: "Every moment in business happens only once.",
       title: "NOLdan BIRga",
       author: "Peter Thiel & Blake Masters",
       category: "Business",
@@ -489,7 +485,6 @@ window.KOMILDEV_DATA = {
 
     {
       id: "book-06",
-      quote: "When you want something, all the universe conspires to help you.",
       title: "Alkimyogar",
       author: "Paulo Coelho",
       category: "Novel",
