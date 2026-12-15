@@ -1,4 +1,3 @@
-
 :root {
   color-scheme: light;
   --paper: #ffffff;
@@ -204,7 +203,9 @@ a {
   height: 1.5px;
   display: block;
   background: currentColor;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .menu-button.is-open .menu-glyph i:first-child {
@@ -396,7 +397,10 @@ p {
   color: var(--paper);
   font-size: 12px;
   font-weight: 700;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .button:hover {
@@ -445,8 +449,7 @@ p {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 38px 38px;
   opacity: 0.52;
   mask-image: linear-gradient(135deg, black, transparent 85%);
@@ -1012,7 +1015,9 @@ p {
 .reveal {
   opacity: 0;
   transform: translateY(13px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
 }
 
 .reveal.is-visible {
@@ -1298,29 +1303,3 @@ p {
     gap: 6px;
   }
 }
-
-/* BOOKS PAGE (filters, grid, progress) */
-.book-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.book-filter{padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--muted);font:11px var(--mono);cursor:pointer;transition:.2s}
-.book-filter span{margin-left:6px;opacity:.7}
-.book-filter:hover{color:var(--ink);border-color:var(--ink)}
-.book-filter.is-active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px}
-.book-card{display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .2s,border-color .2s}
-.book-card[hidden]{display:none}
-.book-card:hover{transform:translateY(-3px);border-color:var(--ink)}
-.book-card-cover{aspect-ratio:2/3;background:var(--line);overflow:hidden}
-.book-card-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.book-card-fallback{height:100%;display:grid;place-items:center;padding:16px;text-align:center;font:12px var(--mono);color:var(--muted)}
-.book-card-body{padding:14px;display:flex;flex-direction:column;gap:6px}
-.book-card-body h2{margin:0;font-size:16px;line-height:1.25}
-.book-badge{align-self:flex-start;padding:3px 8px;border:1px solid var(--line);font:10px var(--mono);text-transform:uppercase;letter-spacing:.04em}
-.book-badge-reading{background:#2563eb;border-color:#2563eb;color:#fff}
-.book-badge-finished{color:#15803d;border-color:#15803d}
-.book-badge-want{color:var(--muted)}
-.book-quote{margin:4px 0 0;font-style:italic;color:var(--muted);font-size:13px}
-.book-progress{margin-top:8px}
-.book-progress-head{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--muted);margin-bottom:5px}
-.book-progress-head strong{color:var(--ink)}
-.book-progress-track{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
-.book-progress-fill{height:100%;background:#2563eb;border-radius:99px}
