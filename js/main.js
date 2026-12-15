@@ -202,37 +202,56 @@
       );
 
   // BOOKS
-  const bookContent = data.books?.length
+  const bookStatusMap = {
+    reading: { key: "reading", label: "Reading now" },
+    completed: { key: "finished", label: "Finished" },
+    finished: { key: "finished", label: "Finished" },
+    "want-to-read": { key: "want", label: "Want to read" },
+    want: { key: "want", label: "Want to read" }
+  };
+
+  const bookList = (data.books || []).map((book) => {
+    const st = bookStatusMap[String(book.status || "").toLowerCase()] || bookStatusMap.want;
+    let progress = Number(book.progress);
+    if (!progress && book.totalPages && book.currentPage) {
+      progress = Math.round((book.currentPage / book.totalPages) * 100);
+    }
+    progress = Math.max(0, Math.min(100, progress || 0));
+    return { ...book, st, progress };
+  });
+
+  const bookCount = (key) => bookList.filter((b) => b.st.key === key).length;
+
+  const bookContent = bookList.length
     ? `
-      <div class="collection-list">
+      <div class="book-filters" role="tablist" aria-label="Filter books">
+        <button class="book-filter is-active" data-book-filter="all">All <span>${bookList.length}</span></button>
+        <button class="book-filter" data-book-filter="reading">Reading <span>${bookCount("reading")}</span></button>
+        <button class="book-filter" data-book-filter="finished">Finished <span>${bookCount("finished")}</span></button>
+        <button class="book-filter" data-book-filter="want">Want to read <span>${bookCount("want")}</span></button>
+      </div>
 
-        ${data.books.map((book) => `
-          <article class="collection-item book-item">
-
-            ${book.cover
-              ? `<img class="book-cover" src="${book.cover}" alt="Cover of ${book.title}" loading="lazy">`
-              : ""}
-
-            <div>
-
-              <p class="eyebrow">
-                ${book.category || "Book"}
-                · ${book.status || "Reading status not set"}
-              </p>
-
-              <h2>${book.title}</h2>
-
-              <p class="book-author">
-                ${book.author || "Unknown author"}
-              </p>
-
-              <p>${book.description || ""}</p>
-
+      <div class="book-grid">
+        ${bookList.map((book) => `
+          <article class="book-card" data-book-status="${book.st.key}">
+            <div class="book-card-cover">
+              ${book.cover
+                ? `<img src="${book.cover}" alt="Cover of ${book.title}" loading="lazy">`
+                : `<div class="book-card-fallback">${book.title}</div>`}
             </div>
-
+            <div class="book-card-body">
+              <span class="book-badge book-badge-${book.st.key}">${book.st.label}</span>
+              <h2>${book.title}</h2>
+              <p class="book-author">${book.author || "Unknown author"}</p>
+              ${book.quote ? `<p class="book-quote">“${book.quote}”</p>` : ""}
+              ${book.st.key === "reading" ? `
+                <div class="book-progress">
+                  <div class="book-progress-head"><span>Progress</span><strong>${book.progress}%</strong></div>
+                  <div class="book-progress-track"><div class="book-progress-fill" style="width:${book.progress}%"></div></div>
+                </div>` : ""}
+            </div>
           </article>
         `).join("")}
-
       </div>
     `
     : emptyState(
@@ -999,6 +1018,17 @@
     });
 
   }
+
+  // BOOK FILTERS
+  document.querySelectorAll("[data-book-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.bookFilter;
+      document.querySelectorAll("[data-book-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      document.querySelectorAll(".book-card").forEach((card) => {
+        card.hidden = !(f === "all" || card.dataset.bookStatus === f);
+      });
+    });
+  });
 
   console.log("KomilDev website initialized successfully.");
 
